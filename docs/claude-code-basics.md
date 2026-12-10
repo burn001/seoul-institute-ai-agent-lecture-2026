@@ -1,9 +1,10 @@
-# Claude Code 기본기 — 프로젝트 폴더, 기록, 스킬·훅, 컨텍스트, 권한
+# Claude Code 세팅과 기본기 — 설치, 프로젝트 폴더, 기록, 스킬·훅, 컨텍스트, 권한
 
 > 처음 쓰는 연구자가 알아 두면 좋은 것만 모았습니다. 사실관계는 공식 문서(code.claude.com, 2026-12-11 확인) 기준입니다.
 > Claude Code는 자주 바뀌므로, 쓰기 전에 각 절 끝의 공식 문서 링크로 한 번 더 확인하세요.
 
 ## 목차
+0. [설치와 첫 실행](#0-설치와-첫-실행)
 1. [프로젝트 폴더는 이렇게 생겼다](#1-프로젝트-폴더는-이렇게-생겼다)
 2. [CLAUDE.md — AI가 매번 먼저 읽는 지침](#2-claudemd--ai가-매번-먼저-읽는-지침)
 3. [작업 기록 파일 — 다음 세션이 이어받게](#3-작업-기록-파일--다음-세션이-이어받게)
@@ -16,6 +17,36 @@
 10. [처음 시작하는 순서](#10-처음-시작하는-순서)
 
 ---
+
+## 0. 설치와 첫 실행
+
+**필요한 것**
+- 계정: Claude Pro · Max · Team · Enterprise 또는 Console(API) 계정. 무료 플랜에는 Claude Code가 없습니다.
+- PC: Windows 10(1809) 이상 · macOS 13 이상 · Ubuntu 20.04 이상, 메모리 4GB 이상, 인터넷 연결.
+- Windows는 관리자 권한이 필요 없습니다. Git for Windows를 깔아 두면 좋지만 필수는 아닙니다.
+- 기관 PC라면 외부 프로그램 설치 지침을 먼저 확인합니다.
+
+**설치(명령 한 줄)**
+
+| 환경 | 명령 |
+|---|---|
+| Windows PowerShell | `irm https://claude.ai/install.ps1 \| iex` |
+| Windows CMD | `curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd` |
+| macOS · Linux · WSL | `curl -fsSL https://claude.ai/install.sh \| bash` |
+| WinGet / Homebrew | `winget install Anthropic.ClaudeCode` / `brew install --cask claude-code` |
+
+터미널이 낯설면 같은 Claude Code를 **데스크톱 앱**, **VS Code 확장**, **웹(claude.ai/code)**에서도 쓸 수 있습니다.
+
+**첫 실행**
+```
+claude --version          # 설치 확인
+cd D:\연구\도시재생_지표    # 연구 과제 폴더로 이동
+claude                    # 실행 — 처음엔 브라우저가 열려 로그인
+/init                     # 이 폴더의 CLAUDE.md 초안 만들기
+```
+- 막히면 `claude doctor`(설치·설정·업데이트 점검), 계정을 바꾸려면 `/login`.
+- 기본 설치는 백그라운드에서 자동 업데이트되고 다음 실행 때 적용됩니다. 손으로는 `claude update`.
+- 공식 문서: https://code.claude.com/docs/en/setup.md
 
 ## 1. 프로젝트 폴더는 이렇게 생겼다
 

@@ -68,10 +68,11 @@
 
 ## Claude Code 기본기
 
-처음 쓰는 연구자가 알아 두면 좋은 것을 따로 정리했습니다 → **[docs/claude-code-basics.md](docs/claude-code-basics.md)**
+설치부터 처음 쓰는 연구자가 알아 두면 좋은 것을 따로 정리했습니다 → **[docs/claude-code-basics.md](docs/claude-code-basics.md)**
 
 | 주제 | 한 줄 요약 |
 |---|---|
+| 설치 | Windows는 PowerShell에서 `irm https://claude.ai/install.ps1 \| iex`, 유료 플랜 또는 API 계정 필요 |
 | 프로젝트 폴더 | 연 폴더가 곧 작업장. `input / work / out`을 나눈다 |
 | CLAUDE.md | 매 세션 먼저 읽히는 지침. 짧고 구체적으로 |
 | 작업 기록 파일 | `_STATUS.md` 같은 파일에 남긴 것만 다음 세션이 확실히 이어받는다 |
