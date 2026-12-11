@@ -1,0 +1,17 @@
+<section id="perm" class="alt" data-transition="fade">
+<p class="eyebrow rise">6 · 권한 모드</p>
+<h2 class="rise d1">어디까지 묻지 않고 하게 할까</h2>
+<div class="ladder">
+<div class="rung r1 rise d2"><h3>default</h3><p>읽기는 바로, 수정·명령은 매번 묻기</p><p class="when">처음 쓸 때 · 중요한 자료</p></div>
+<div class="rung r2 rise d3"><h3>acceptEdits</h3><p>파일 수정은 묻지 않음</p><p class="when">작업 폴더가 분리돼 있을 때</p></div>
+<div class="rung r3 rise d4"><h3>plan</h3><p>조사·계획만, 승인 전엔 고치지 않음</p><p class="when">큰 일을 시작하기 전</p></div>
+<div class="rung r4 rise d5"><h3>bypassPermissions</h3><p>대부분의 확인을 건너뜀</p><p class="when">격리된 환경에서만</p></div>
+</div>
+<p class="note rise d6"><b>Shift+Tab</b>으로 모드 전환 · settings.json의 <b>allow / ask / deny</b> 규칙(거부가 먼저) · 예: <span class="mono">"deny": ["Edit(./input/**)"]</span></p>
+<div class="warn">
+<p class="rise d7">bypass: 삭제·외부 전송도 확인 없이</p>
+<p class="rise d8">컨테이너·가상머신에서만</p>
+<p class="rise d9">기관 PC는 보안 지침 먼저</p>
+</div>
+<aside>오른쪽으로 갈수록 빠르지만 위험합니다. bypass는 편하지만 파일 삭제나 외부 전송도 묻지 않고 합니다. 원자료 폴더는 deny 규칙으로 막아 둡니다.</aside>
+</section>

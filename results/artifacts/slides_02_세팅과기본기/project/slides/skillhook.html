@@ -1,0 +1,22 @@
+<section id="skillhook" class="alt" data-transition="fade">
+<p class="eyebrow rise">4 · 스킬과 훅</p>
+<h2 class="rise d1">스킬은 AI가 판단해서, 훅은 무조건</h2>
+<div class="twin">
+<div class="pane sk fromL d2">
+<p class="kicker">스킬 · skills/이름/SKILL.md</p>
+<p class="big">일하는 법을 묶어 둔 폴더</p>
+<p>설명(description)을 보고 Claude가 쓸 때를 고릅니다. <b>/이름</b>으로 직접 부를 수도 있습니다.</p>
+<p>평소엔 설명만 올라가고, 쓸 때 본문을 읽어 작업 기억을 아낍니다.</p>
+<p class="ex">오늘: 법령 조회 · 의안 조회 · KOSIS 통계 · 먹선 도식 · 공문서 생성</p>
+</div>
+<div class="pane hk fromR d3">
+<p class="kicker">훅 · settings.json 의 hooks</p>
+<p class="big">정해진 시점에 도는 명령</p>
+<p><b>PreToolUse</b> 도구 실행 전 · <b>PostToolUse</b> 실행 후 · <b>SessionStart</b> 시작 · <b>Stop</b> 응답 끝</p>
+<p>스크립트가 종료 코드 2로 끝나면 그 동작이 막힙니다.</p>
+<p class="ex">예: input/ 폴더 쓰기 막기 · 저장할 때마다 형식 검사 · 끝나면 알림</p>
+</div>
+</div>
+<p class="note rise d6">“앞으로 ○○할 때마다 △△해” → CLAUDE.md보다 <b>훅</b>이 확실합니다. 지침은 잊을 수 있어도 훅은 늘 돕니다.</p>
+<aside>시연 3에서 디자인 규칙을 스킬로 만들어 두니 “그 스타일로”만 말하면 됐습니다. 반대로 반드시 지켜야 하는 일은 훅으로 겁니다.</aside>
+</section>

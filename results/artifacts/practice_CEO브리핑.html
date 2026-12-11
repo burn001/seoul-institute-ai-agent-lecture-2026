@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEO 브리핑 12.11.</title>
+<meta name="claude:search" content="2026년 12월 11일 하루치 경영진 브리핑 보고서. 한 줄 요약, 오늘의 핵심 3건, 기준 시각과 출처를 단 지표판과 코스피 추이 차트, 정책·건축·건설·부동산·AI·경제 분야별 소식, 시사점, 다가오는 일정, 사실 확인 노트를 담는다. 결재 보고서처럼 왼쪽 레일에 구획 이름을 두고 오른쪽에 본문을 놓은 일일 뉴스 브리핑이다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+/* Layout: 결재 보고서 — 좁은 왼쪽 레일에 구획 이름, 오른쪽 본문. 요약 → 핵심 → 숫자 → 분야 → 판단 → 일정 → 근거 순 */
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --surface-2: #eaeef1;
+  --ink: #131a21;
+  --ink-2: #444f5c;
+  --muted: #6b7582;
+  --line: #d6dce2;
+  --line-soft: #e6eaee;
+  --accent: #0d6870;
+  --accent-ink: #0a575e;
+  --accent-soft: #e0eff0;
+  --up: #c2352b;
+  --down: #1e5cba;
+  --single-bg: #fbefd2;
+  --single-ink: #6f4b00;
+  --rej-bg: #f7e1df;
+  --rej-ink: #8a2a22;
+  --past-bg: #e7ebef;
+  --past-ink: #47515d;
+  --g1: #0d6870;
+  --g2: #79b9bc;
+  --g3: #b1b8c1;
+  --grid: #e3e7eb;
+  --axis: #b8bfc8;
+  --area: rgba(13, 104, 112, 0.10);
+  --shadow: 0 1px 2px rgba(19, 26, 33, 0.06);
+
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-display: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --t-xs: 0.78rem;
+  --t-sm: 0.86rem;
+  --t-md: 0.97rem;
+  --t-lg: 1.12rem;
+  --t-xl: 1.42rem;
+  --t-2xl: 1.9rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1215; --surface: #161c21; --surface-2: #1d252b; --ink: #e6ebef; --ink-2: #b2bcc6; --muted: #8893a0;
+    --line: #2a333b; --line-soft: #222a31; --accent: #4fb9c0; --accent-ink: #82d2d7; --accent-soft: #15302f;
+    --up: #f17b70; --down: #74a9f3; --single-bg: #3a2d0f; --single-ink: #f1c869; --rej-bg: #3b1d1a; --rej-ink: #f2a39b;
+    --past-bg: #252d35; --past-ink: #b2bcc6; --g1: #4fb9c0; --g2: #2a6d72; --g3: #4b545e; --grid: #242c33; --axis: #3b444e;
+    --area: rgba(79, 185, 192, 0.14); --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1215; --surface: #161c21; --surface-2: #1d252b; --ink: #e6ebef; --ink-2: #b2bcc6; --muted: #8893a0;
+  --line: #2a333b; --line-soft: #222a31; --accent: #4fb9c0; --accent-ink: #82d2d7; --accent-soft: #15302f;
+  --up: #f17b70; --down: #74a9f3; --single-bg: #3a2d0f; --single-ink: #f1c869; --rej-bg: #3b1d1a; --rej-ink: #f2a39b;
+  --past-bg: #252d35; --past-ink: #b2bcc6; --g1: #4fb9c0; --g2: #2a6d72; --g3: #4b545e; --grid: #242c33; --axis: #3b444e;
+  --area: rgba(79, 185, 192, 0.14); --shadow: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 15.5px; line-height: 1.7;
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  margin: 0; overflow-x: clip;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; line-height: 1.35; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.muted { color: var(--muted); }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* masthead */
+.masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
+.masthead .wrap { padding-block: 22px 18px; display: grid; gap: 6px; }
+.eyebrow { font-size: var(--t-xs); letter-spacing: 0.12em; font-weight: 600; color: var(--accent-ink); }
+.masthead h1 { font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.01em; }
+.masthead h1 .dow { color: var(--muted); font-weight: 500; }
+.mast-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--t-sm); color: var(--ink-2); }
+.mast-meta b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* chip nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 9px; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.chip { flex: none; font-size: var(--t-sm); font-weight: 500; color: var(--ink-2); text-decoration: none; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap; }
+.chip:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+
+/* report blocks */
+main { display: grid; gap: 0; }
+.block { border-bottom: 1px solid var(--line); }
+.block > .wrap { padding-block: 34px; display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 28px; }
+.rail { font-size: var(--t-sm); font-weight: 600; color: var(--muted); letter-spacing: 0.04em; padding-top: 3px; }
+.rail .rail-sub { display: block; font-weight: 400; letter-spacing: 0; font-size: var(--t-xs); margin-top: 4px; line-height: 1.5; }
+.content { min-width: 0; display: grid; gap: 22px; }
+@media (max-width: 760px) {
+  .block > .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 26px; }
+}
+
+/* summary */
+.topline { font-family: var(--f-display); font-weight: 600; font-size: var(--t-xl); line-height: 1.62; max-width: 46em; color: var(--ink); letter-spacing: -0.005em; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: var(--t-sm); color: var(--ink-2); align-items: center; }
+
+/* badges */
+.badge { display: inline-block; font-family: var(--f-body); font-size: 0.74rem; font-weight: 600; line-height: 1.5; padding: 0 7px; border-radius: 4px; margin-inline: 4px 2px; vertical-align: 0.08em; white-space: nowrap; letter-spacing: 0.01em; }
+.b-single { background: var(--single-bg); color: var(--single-ink); }
+.b-single::before { content: "◐ "; }
+.b-past { background: var(--past-bg); color: var(--past-ink); }
+.b-rej { background: var(--rej-bg); color: var(--rej-ink); }
+.b-rej::before { content: "✕ "; }
+.b-note { background: var(--past-bg); color: var(--past-ink); font-weight: 500; }
+.b-ok { background: var(--accent-soft); color: var(--accent-ink); }
+.b-ok::before { content: "● "; }
+.tag-note { color: var(--muted); font-size: 0.92em; }
+
+/* core 3 */
+.core-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1020px) { .core-grid { grid-template-columns: minmax(0, 1fr); } }
+.core { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 16px; display: grid; gap: 12px; align-content: start; box-shadow: var(--shadow); min-width: 0; }
+.core-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.core-n { font-family: var(--f-mono); font-weight: 500; font-size: var(--t-sm); color: var(--surface); background: var(--accent); width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.core-tag { font-size: var(--t-xs); font-weight: 600; color: var(--accent-ink); letter-spacing: 0.04em; }
+.core-title { font-size: var(--t-lg); font-weight: 700; line-height: 1.45; }
+.core-dl { margin: 0; display: grid; gap: 6px; font-size: var(--t-md); }
+.core-dl dt { font-size: var(--t-xs); font-weight: 600; color: var(--muted); letter-spacing: 0.06em; }
+.core-dl dd { margin: 0 0 6px; color: var(--ink-2); }
+.core-dl dd.why { color: var(--ink); font-weight: 500; }
+.srcline { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
+.src-label { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.06em; margin-right: 4px; }
+.sep { margin: 0 6px; color: var(--axis); }
+
+/* indicators */
+.kfeature { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; box-shadow: var(--shadow); }
+@media (max-width: 760px) { .kfeature { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; } }
+.kf-num { display: grid; gap: 4px; align-content: start; }
+.kf-label { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+.kf-value { font-family: var(--f-mono); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.kf-sub { font-size: var(--t-sm); color: var(--muted); }
+.kf-intra { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); display: grid; gap: 2px; }
+.kf-intra .v { font-family: var(--f-mono); font-size: 1.3rem; font-weight: 500; color: var(--down); }
+.kf-chart { min-width: 0; position: relative; }
+.kf-chart svg { display: block; width: 100%; overflow: visible; }
+.kf-cap { font-size: var(--t-xs); color: var(--muted); margin-top: 6px; }
+.kf-table summary { cursor: pointer; font-size: var(--t-xs); color: var(--accent-ink); margin-top: 6px; width: fit-content; }
+.kf-table table { margin-top: 8px; border-collapse: collapse; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+.kf-table td { padding: 2px 14px 2px 0; border-bottom: 1px solid var(--line-soft); }
+.kf-table td:last-child { text-align: right; font-family: var(--f-mono); }
+.c-grid { stroke: var(--grid); stroke-width: 1; }
+.c-axis { stroke: var(--axis); stroke-width: 1; }
+.c-tick { fill: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+.c-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.c-area { display: none; }
+.c-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.c-intra-line { fill: none; stroke: var(--down); stroke-width: 2; stroke-dasharray: 4 4; }
+.c-intra-dot { fill: var(--surface); stroke: var(--down); stroke-width: 2; }
+.c-lab { fill: var(--ink-2); font-size: 11.5px; font-family: var(--f-body); }
+.c-lab-v { fill: var(--ink); font-size: 12px; font-family: var(--f-mono); font-weight: 500; }
+.c-lab-d { fill: var(--down); font-size: 12px; font-family: var(--f-mono); font-weight: 500; }
+.c-cross { stroke: var(--axis); stroke-width: 1; }
+.c-hit { fill: transparent; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: var(--t-xs); padding: 4px 8px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -120%); font-family: var(--f-mono); }
+.tip[hidden] { display: none; }
+
+.kgroup { display: grid; gap: 10px; }
+.kgroup-t { font-size: var(--t-sm); font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+.kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 10px; }
+@media (max-width: 460px) { .kgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 13px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.kpi-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; min-height: 1.5em; }
+.kpi-head .badge { margin-inline: 0; }
+.kpi-label { font-size: var(--t-sm); font-weight: 500; color: var(--ink-2); margin-right: 2px; }
+.kpi-value { font-family: var(--f-mono); font-weight: 500; font-size: 1.36rem; letter-spacing: -0.02em; line-height: 1.3; }
+.kpi-value .unit { font-family: var(--f-body); font-size: var(--t-xs); font-weight: 500; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+.kpi-change { font-size: var(--t-xs); line-height: 1.5; color: var(--ink-2); }
+.kpi-change .arr { margin-right: 3px; font-size: 0.85em; }
+.d-down .arr, .d-down { color: var(--down); }
+.d-up .arr, .d-up { color: var(--up); }
+.kpi-intra { font-size: var(--t-xs); color: var(--ink-2); }
+.kpi-intra .intra-v { font-family: var(--f-mono); }
+.kpi-intra .intra-k { color: var(--muted); }
+.kpi > .kpi-meta { margin-block-start: auto; }
+.kpi > :nth-last-child(2) { margin-bottom: 6px; }
+.kpi-trend { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.trend-cap { font-size: 0.72rem; color: var(--muted); }
+.spark { flex: none; display: block; overflow: visible; }
+.sp-line { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.sp-area { display: none; }
+.sp-end { fill: var(--accent); }
+.sp-hit { fill: transparent; }
+.sp-hit:hover { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+.kpi-meta { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.72rem; color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line-soft); }
+.kpi-meta a { color: var(--muted); }
+@media (max-width: 460px) {
+  .kpi { padding: 10px 10px 8px; }
+  .kpi-value { font-size: 1.14rem; }
+  .spark { width: 96px; }
+}
+
+/* field sections */
+.fields { display: grid; gap: 30px; }
+.field { display: grid; gap: 10px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.field-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.field-h h3 { font-size: var(--t-xl); font-weight: 700; }
+.field-count { font-size: var(--t-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.flist { display: grid; gap: 0; }
+.fitem { padding: 13px 0 14px; border-bottom: 1px solid var(--line); display: grid; gap: 5px; max-width: 72ch; }
+.fitem:last-child { border-bottom: 0; }
+.fitem-t { font-size: var(--t-lg); font-weight: 600; line-height: 1.5; }
+.fitem-b { color: var(--ink-2); font-size: var(--t-md); }
+
+/* implications */
+.impl-grid { display: grid; gap: 14px; }
+.impl { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; max-width: 80ch; }
+.impl-k { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.06em; color: var(--accent-ink); }
+.impl-t { font-size: var(--t-lg); font-weight: 700; }
+.impl p { color: var(--ink-2); }
+.impl .todo { color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: 8px 12px; font-size: var(--t-md); }
+.todo-k { font-weight: 700; color: var(--accent-ink); margin-right: 8px; font-size: var(--t-sm); }
+
+/* schedule */
+.evlist { display: grid; border-top: 1px solid var(--line); }
+.ev { display: grid; grid-template-columns: 9.5em 4.2em minmax(0, 1fr) minmax(0, 15em); gap: 4px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--t-md); }
+.ev-d { font-family: var(--f-mono); font-size: var(--t-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ev-dd { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--muted); text-align: center; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.ev.soon .ev-dd { border-color: var(--accent); color: var(--accent-ink); }
+.ev.today .ev-dd { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 600; }
+.ev.today .ev-e { font-weight: 600; }
+.ev-e { color: var(--ink); }
+.ev-s { font-size: var(--t-xs); color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.ev-sec { font-weight: 600; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .ev { grid-template-columns: auto auto minmax(0, 1fr); }
+  .ev-d { grid-column: 1; }
+  .ev-dd { grid-column: 2; justify-self: start; }
+  .ev-e { grid-column: 1 / -1; }
+  .ev-s { grid-column: 1 / -1; }
+}
+
+/* fact notes + grade chart */
+.gchart { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 12px; max-width: 760px; }
+.gchart-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.gchart-h h3 { font-size: var(--t-md); font-weight: 600; }
+.glegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--t-xs); color: var(--ink-2); }
+.glegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.gc-rows { display: grid; gap: 7px; }
+.gc-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 6.5em; gap: 10px; align-items: center; font-size: var(--t-sm); }
+.gc-l { color: var(--ink-2); }
+.gc-track { display: block; }
+.gc-bar { display: flex; gap: 2px; height: 14px; }
+.seg { display: block; height: 100%; flex-basis: 0; min-width: 3px; }
+.seg:first-child { border-radius: 3px 0 0 3px; }
+.seg:last-child { border-radius: 0 3px 3px 0; }
+.seg:only-child { border-radius: 3px; }
+.seg.g1, i.g1 { background: var(--g1); }
+.seg.g2, i.g2 { background: var(--g2); }
+.seg.g3, i.g3 { background: var(--g3); }
+.seg.g4, i.g4 { background: var(--rej-ink); }
+.gc-v { font-family: var(--f-mono); font-size: var(--t-xs); color: var(--ink); font-variant-numeric: tabular-nums; }
+.gc-v .muted { margin-left: 2px; font-family: var(--f-body); }
+.gnote { font-size: var(--t-xs); color: var(--muted); }
+.ngroups { display: grid; gap: 22px; }
+.ngroup { display: grid; gap: 8px; max-width: 80ch; }
+.ngroup h3 { font-size: var(--t-md); font-weight: 700; }
+.ngroup ul { display: grid; gap: 8px; }
+.ngroup li { padding-left: 14px; position: relative; color: var(--ink-2); font-size: var(--t-md); display: grid; gap: 2px; }
+.ngroup li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 5px; height: 5px; background: var(--axis); border-radius: 50%; }
+
+/* sources */
+.sgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+@media (max-width: 900px) { .sgrid { grid-template-columns: minmax(0, 1fr); } }
+.sgroup { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.sgroup h3 { font-size: var(--t-md); font-weight: 700; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.sgroup > ul { display: grid; gap: 10px; }
+.sitem-h { font-size: var(--t-sm); font-weight: 500; color: var(--ink); line-height: 1.55; }
+.place { font-family: var(--f-body); font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-right: 6px; vertical-align: 0.1em; white-space: nowrap; }
+.slinks { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--t-xs); margin-top: 3px; padding-left: 2px; }
+.slinks .muted { display: none; }
+
+footer .wrap { padding-block: 22px 40px; font-size: var(--t-xs); color: var(--muted); display: grid; gap: 4px; }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">일일 CEO 브리핑</p>
+    <h1>2026년 12월 11일 <span class="dow">금요일</span></h1>
+    <p class="mast-meta">
+      <span>다루는 범위 <b>12.10.(목)～12.11.(금)</b> 보도·발표</span>
+      <span>6개 분야 · 본문 <b>22</b>건</span>
+      <span>사실 확인 <b>40</b>건(분야 간 중복 포함) 중 확인 <b>33</b> · 단일 출처 <b>4</b> · 기각 <b>3</b></span>
+    </p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="구획 이동">
+  <div class="wrap"><a class="chip" href="#summary">요약</a><a class="chip" href="#core">핵심 3</a><a class="chip" href="#indicators">지표판</a><a class="chip" href="#policy">정부 정책</a><a class="chip" href="#architecture">건축</a><a class="chip" href="#construction">건설</a><a class="chip" href="#realestate">부동산</a><a class="chip" href="#ai">AI</a><a class="chip" href="#economy">경제</a><a class="chip" href="#implications">시사점</a><a class="chip" href="#schedule">일정</a><a class="chip" href="#notes">확인 노트</a><a class="chip" href="#sources">출처</a></div>
+</nav>
+
+<main>
+  <section class="block" id="summary">
+    <div class="wrap">
+      <h2 class="rail">한 줄 요약</h2>
+      <div class="content">
+        <p class="topline">행정수도특별법 연내 처리가 국회 대치로 불투명해진 가운데, 미국 물가 충격에 코스피가 개장 직후 4% 가까이 떨어졌고, 국토부는 AI가 쓸 수 있게 바꾼 건설기준을 2027년 상반기 무료 공개한다.</p>
+        <p class="legend-row">
+          <span><span class="badge b-ok" style="margin-left:0">확인</span> 서로 다른 출처 2곳 이상(표시 생략)</span>
+          <span><span class="badge b-single" style="margin-left:0">단일 출처</span> 한 곳에서만 확인</span>
+          <span><span class="badge b-past" style="margin-left:0">지난 발표</span> 기준일 이전 발표</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="core">
+    <div class="wrap">
+      <h2 class="rail">오늘의 핵심 3<span class="rail-sub">전 분야에서 영향이 큰 순</span></h2>
+      <div class="content">
+        <div class="core-grid">
+<article class="core">
+  <div class="core-top"><span class="core-n">1</span><span class="core-tag">정부 정책</span></div>
+  <h3 class="core-title">행정수도특별법, 국회 대치로 연내 처리 불투명</h3>
+  <dl class="core-dl">
+    <dt>무슨 일</dt><dd>국토위 법안심사소위가 8일 행정수도특별법·행복도시법 심사를 다시 보류했고, 10일 소위는 대법원장 탄핵소추안 발의에 반발한 국민의힘 위원들의 불출석 통보로 열리지 못했다(오마이뉴스 보도 기준). 10일 탄핵소추안 가결 뒤 국민의힘은 11일 인사청문회를 뺀 상임위 일정 전면 보이콧을 선언해 남은 15일·22일 소위도 개최가 불투명하다.</dd>
+    <dt>왜 중요한가</dt><dd class="why">세종시는 22일 소위를 연내 처리의 마지막 시한으로 보고 있어, 행정수도 완성의 법적 근거와 행복청 업무·평가의 전제 일정이 함께 늦어질 수 있다.</dd>
+  </dl>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293008" target="_blank" rel="noopener">오마이뉴스</a><span class="sep">·</span><a href="https://nocutnews.co.kr/news/6620002" target="_blank" rel="noopener">노컷뉴스</a><span class="sep">·</span><a href="https://m.inews24.com/v/2036401" target="_blank" rel="noopener">아이뉴스24</a><span class="sep">·</span><a href="https://news1.kr/local/sejong-chungbuk/6379768" target="_blank" rel="noopener">뉴스1</a></p>
+</article>
+<article class="core">
+  <div class="core-top"><span class="core-n">2</span><span class="core-tag">건축·AI</span></div>
+  <h3 class="core-title">국토부, AI가 쓰는 건설기준 2027년 상반기 무료 공개</h3>
+  <dl class="core-dl">
+    <dt>무슨 일</dt><dd>국토부와 한국건설기술연구원은 10일 양재 aT센터에서 건설기준 디지털화 성과발표회를 열고 교량·건축·도로·철도·터널·공동구·설비 7개 분야의 디지털화 완료를 알렸다(행사 전 보도 기준). 건설기준은 설계기준(KDS) 523개·표준시방서(KCS) 691개 등 1,214개 코드로 구성되며, 시범운영 뒤 2027년 상반기에 조회·내려받기·API로 무료 공개하고 2단계로 하천·하수도·댐까지 넓힌다.</dd>
+    <dt>왜 중요한가</dt><dd class="why">소프트웨어가 기준을 검색하고 설계 적정성을 자동 검토할 수 있게 되어, 건축 인허가·설계 검토 자동화 연구에 바로 쓸 수 있는 공공 데이터가 생긴다.</dd>
+  </dl>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.fnnews.com/news/202612081632253118" target="_blank" rel="noopener">파이낸셜뉴스</a><span class="sep">·</span><a href="https://www.asiatoday.co.kr/kn/view.php?key=20261208010003134" target="_blank" rel="noopener">아시아투데이</a><span class="sep">·</span><a href="https://biz.heraldcorp.com/article/10962742" target="_blank" rel="noopener">헤럴드경제 영문판</a></p>
+</article>
+<article class="core">
+  <div class="core-top"><span class="core-n">3</span><span class="core-tag">경제</span></div>
+  <h3 class="core-title">미 물가 3.7%·AI 자금난 우려에 코스피 4% 급락, 매도 사이드카</h3>
+  <dl class="core-dl">
+    <dt>무슨 일</dt><dd>미국 11월 소비자물가가 전년 대비 3.7%(근원 2.9%)로 발표되고 영국 엔스케일이 자금 조달 지연으로 미국 웨스트버지니아 데이터센터 공사를 멈췄다는 소식이 겹쳐, 10일(현지) 다우 -3.13%, 나스닥 -3.03%, 필라델피아 반도체지수 -4.69%를 기록했다. 코스피는 11일 5,139.76(-3.95%)으로 출발해 9시 7분 매도 사이드카가 발동됐고, 원·달러는 1,330원대 초반으로 올랐다(종가 미확인).</dd>
+    <dt>왜 중요한가</dt><dd class="why">연준이 9일 기준금리를 4.00～4.25%로 올린 직후여서 추가 긴축 경계와 AI 투자 불안이 겹쳤고, 국내 금리·환율과 건설·부동산 자금조달 비용에 상방 압력이 이어질 수 있다.</dd>
+  </dl>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener">미 노동통계국</a><span class="sep">·</span><a href="https://seoul.co.kr/news/economy/2026/12/11/20261211500053" target="_blank" rel="noopener">서울신문</a><span class="sep">·</span><a href="https://newspim.com/news/view/20261211000161" target="_blank" rel="noopener">뉴스핌</a><span class="sep">·</span><a href="https://finance.yahoo.com/technology/ai/articles/nscale-pauses-anthropic-data-center-160000050.html" target="_blank" rel="noopener">Yahoo Finance</a><span class="sep">·</span><a href="https://www.news1.kr/finance/market-exr/6383522" target="_blank" rel="noopener">뉴스1</a></p>
+</article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="indicators">
+    <div class="wrap">
+      <h2 class="rail">지표판<span class="rail-sub">확인된 값 15개. 값마다 기준 시각과 출처</span></h2>
+      <div class="content">
+        <article class="kfeature" aria-labelledby="feat-h">
+          <div class="kf-num">
+            <h3 class="kf-label" id="feat-h">코스피</h3>
+            <div class="kf-value">5,351.09</div>
+            <div class="kf-sub d-up"><span class="arr" aria-hidden="true">▲</span> +90.21p(+1.71%)</div>
+            <div class="kf-sub">12.10. 종가 · <a href="https://www.polinews.co.kr/news/articleView.html?idxno=750460" target="_blank" rel="noopener">폴리뉴스</a></div>
+            <div class="kf-intra">
+              <span class="kf-sub">12.11. 09:15 장중 · 09:07 매도 사이드카</span>
+              <span class="v">5,134.54</span>
+              <span class="kf-sub d-down"><span class="arr" aria-hidden="true">▼</span> -216.55p(-4.05%) · 종가 미확인</span>
+            </div>
+          </div>
+          <div class="kf-chart">
+            <div id="feat-chart" role="img" aria-label="코스피 종가 12.03.～12.10. 6영업일과 12.11. 09:15 장중 값"></div>
+            <div class="tip" id="feat-tip" hidden></div>
+            <p class="kf-cap">종가 6영업일(<a href="https://www.polinews.co.kr/news/articleView.html?idxno=750460" target="_blank" rel="noopener">폴리뉴스 외 보도 종합</a>) · 점선은 12.11. 09:15 장중 값(<a href="https://newspim.com/news/view/20261211000161" target="_blank" rel="noopener">뉴스핌</a>)</p>
+            <details class="kf-table"><summary>표로 보기</summary>
+              <table><tbody><tr><td>12.03.</td><td>종가</td><td>5,518.27</td></tr><tr><td>12.04.</td><td>종가</td><td>5,241.55</td></tr><tr><td>12.07.</td><td>종가</td><td>5,223.94</td></tr><tr><td>12.08.</td><td>종가</td><td>5,328.41</td></tr><tr><td>12.09.</td><td>종가</td><td>5,260.88</td></tr><tr><td>12.10.</td><td>종가</td><td>5,351.09</td></tr><tr><td>12.11. 09:15</td><td>장중</td><td>5,134.54</td></tr></tbody></table>
+            </details>
+          </div>
+        </article>
+<div class="kgroup"><h3 class="kgroup-t">금융시장</h3><div class="kgrid"><article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">원·달러 환율</h4></div>
+  <div class="kpi-value">1,321.2<span class="unit">원</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+1.3원</div>
+  <div class="kpi-intra"><span class="intra-k">장중 12.11. 09:00</span> <span class="intra-v d-up">1,330.7～1,331.5원</span> <span class="badge b-single">매체별 차이</span></div><div class="kpi-trend"><svg class="spark" viewBox="0 0 120 34" width="120" height="34" role="img" aria-label="원·달러 환율 추이"><path class="sp-area" d="M4.0,33 L4.0,8.4 L26.4,4.0 L48.8,30.0 L71.2,11.8 L93.6,12.8 L116.0,8.7 L116.0,33 Z"/><polyline class="sp-line" points="4.0,8.4 26.4,4.0 48.8,30.0 71.2,11.8 93.6,12.8 116.0,8.7"/><circle class="sp-end" cx="116.0" cy="8.7" r="2.8"/><circle class="sp-hit" cx="4.0" cy="8.4" r="7"><title>12.03. 1321.3</title></circle><circle class="sp-hit" cx="26.4" cy="4.0" r="7"><title>12.04. 1322.7</title></circle><circle class="sp-hit" cx="48.8" cy="30.0" r="7"><title>12.07. 1314.4</title></circle><circle class="sp-hit" cx="71.2" cy="11.8" r="7"><title>12.08. 1320.2</title></circle><circle class="sp-hit" cx="93.6" cy="12.8" r="7"><title>12.09. 1319.9</title></circle><circle class="sp-hit" cx="116.0" cy="8.7" r="7"><title>12.10. 1321.2</title></circle></svg><span class="trend-cap">12.03.～12.10. · 6개 시점</span></div>
+  <div class="kpi-meta"><span>12.10. 15:30 종가</span><a href="https://news.nate.com/view/20261210n26740" target="_blank" rel="noopener">뉴시스</a></div>
+</article></div></div>
+<div class="kgroup"><h3 class="kgroup-t">금리·물가</h3><div class="kgrid"><article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">한국 기준금리</h4><span class="badge b-past">지난 발표</span></div>
+  <div class="kpi-value">3.25<span class="unit">%</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+0.25%p</div>
+  
+  <div class="kpi-meta"><span>11.26. 결정</span><a href="https://www.hankyung.com/article/2026112616136" target="_blank" rel="noopener">한국경제</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">미 기준금리</h4></div>
+  <div class="kpi-value">4.00～4.25<span class="unit">%</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+0.25%p</div>
+  
+  <div class="kpi-meta"><span>12.09.(현지) 결정</span><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">Federal Reserve</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">미 소비자물가(11월, 전년비)</h4></div>
+  <div class="kpi-value">3.7<span class="unit">%</span></div>
+  <div class="kpi-change d-flat">근원 2.9%</div>
+  
+  <div class="kpi-meta"><span>12.10. 발표</span><a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener">미 노동통계국</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">한국 소비자물가(11월, 전년비)</h4><span class="badge b-past">지난 발표</span></div>
+  <div class="kpi-value">2.7<span class="unit">%</span></div>
+  <div class="kpi-change d-down"><span class="arr" aria-hidden="true">▼</span>-0.1%p(10월 2.8%)</div>
+  
+  <div class="kpi-meta"><span>12.02. 발표</span><a href="https://view.asiae.co.kr/article/2026120208084934627" target="_blank" rel="noopener">아시아경제</a></div>
+</article></div></div>
+<div class="kgroup"><h3 class="kgroup-t">부동산</h3><div class="kgrid"><article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">서울 아파트 매매 주간 변동률</h4><span class="badge b-note">보도 기준</span></div>
+  <div class="kpi-value">-0.05<span class="unit">%</span></div>
+  <div class="kpi-change d-down"><span class="arr" aria-hidden="true">▼</span>-0.04%p(전주 -0.01%)</div>
+  <div class="kpi-trend"><svg class="spark" viewBox="0 0 120 34" width="120" height="34" role="img" aria-label="서울 아파트 매매 주간 변동률 추이"><path class="sp-area" d="M4.0,33 L4.0,4.0 L41.3,10.5 L78.7,17.0 L116.0,30.0 L116.0,33 Z"/><polyline class="sp-line" points="4.0,4.0 41.3,10.5 78.7,17.0 116.0,30.0"/><circle class="sp-end" cx="116.0" cy="30.0" r="2.8"/><circle class="sp-hit" cx="4.0" cy="4.0" r="7"><title>11.16. 0.03</title></circle><circle class="sp-hit" cx="41.3" cy="10.5" r="7"><title>11.23. 0.01</title></circle><circle class="sp-hit" cx="78.7" cy="17.0" r="7"><title>11.30. -0.01</title></circle><circle class="sp-hit" cx="116.0" cy="30.0" r="7"><title>12.07. -0.05</title></circle></svg><span class="trend-cap">11.16.～12.07. · 4개 시점</span></div>
+  <div class="kpi-meta"><span>12.07. 기준(12.10. 발표)</span><a href="https://view.asiae.co.kr/article/2026121011580404023" target="_blank" rel="noopener">아시아경제</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">서울 아파트 전세 주간 변동률</h4><span class="badge b-note">보도 기준</span></div>
+  <div class="kpi-value">0.10<span class="unit">%</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+0.01%p(전주 0.09%)</div>
+  <div class="kpi-trend"><svg class="spark" viewBox="0 0 120 34" width="120" height="34" role="img" aria-label="서울 아파트 전세 주간 변동률 추이"><path class="sp-area" d="M4.0,33 L4.0,4.0 L41.3,4.0 L78.7,30.0 L116.0,24.8 L116.0,33 Z"/><polyline class="sp-line" points="4.0,4.0 41.3,4.0 78.7,30.0 116.0,24.8"/><circle class="sp-end" cx="116.0" cy="24.8" r="2.8"/><circle class="sp-hit" cx="4.0" cy="4.0" r="7"><title>11.16. 0.14</title></circle><circle class="sp-hit" cx="41.3" cy="4.0" r="7"><title>11.23. 0.14</title></circle><circle class="sp-hit" cx="78.7" cy="30.0" r="7"><title>11.30. 0.09</title></circle><circle class="sp-hit" cx="116.0" cy="24.8" r="7"><title>12.07. 0.1</title></circle></svg><span class="trend-cap">11.16.～12.07. · 4개 시점</span></div>
+  <div class="kpi-meta"><span>12.07. 기준</span><a href="https://www.hankyung.com/article/2026121013026" target="_blank" rel="noopener">한국경제</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">세종 아파트 매매 주간 변동률</h4><span class="badge b-note">보도 기준</span></div>
+  <div class="kpi-value">0.04<span class="unit">%</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+0.04%p(전주 0.00%)</div>
+  <div class="kpi-trend"><svg class="spark" viewBox="0 0 120 34" width="120" height="34" role="img" aria-label="세종 아파트 매매 주간 변동률 추이"><path class="sp-area" d="M4.0,33 L4.0,30.0 L116.0,4.0 L116.0,33 Z"/><polyline class="sp-line" points="4.0,30.0 116.0,4.0"/><circle class="sp-end" cx="116.0" cy="4.0" r="2.8"/><circle class="sp-hit" cx="4.0" cy="30.0" r="7"><title>11.30. 0.0</title></circle><circle class="sp-hit" cx="116.0" cy="4.0" r="7"><title>12.07. 0.04</title></circle></svg><span class="trend-cap">직전 0.00 (11.30.)</span></div>
+  <div class="kpi-meta"><span>12.07. 기준</span><a href="http://www.chungnamilbo.co.kr/news/articleView.html?idxno=926161" target="_blank" rel="noopener">충남일보</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">전국 아파트 입주전망지수</h4></div>
+  <div class="kpi-value">75.3</div>
+  <div class="kpi-change d-down"><span class="arr" aria-hidden="true">▼</span>-10.0p(전월 85.3)</div>
+  
+  <div class="kpi-meta"><span>2026.12.</span><a href="https://www.fnnews.com/news/202612091704258194" target="_blank" rel="noopener">파이낸셜뉴스</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">미 30년 고정 모기지 금리</h4></div>
+  <div class="kpi-value">7.23<span class="unit">%</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+0.02%p(전주 7.21%)</div>
+  <div class="kpi-trend"><svg class="spark" viewBox="0 0 120 34" width="120" height="34" role="img" aria-label="미 30년 고정 모기지 금리 추이"><path class="sp-area" d="M4.0,33 L4.0,30.0 L116.0,4.0 L116.0,33 Z"/><polyline class="sp-line" points="4.0,30.0 116.0,4.0"/><circle class="sp-end" cx="116.0" cy="4.0" r="2.8"/><circle class="sp-hit" cx="4.0" cy="30.0" r="7"><title>12.03. 7.21</title></circle><circle class="sp-hit" cx="116.0" cy="4.0" r="7"><title>12.10. 7.23</title></circle></svg><span class="trend-cap">직전 7.21 (12.03.)</span></div>
+  <div class="kpi-meta"><span>12.10.</span><a href="https://www.rttnews.com/3722321/u-s-30-year-mortgage-rate-edges-up-to-7-23.aspx" target="_blank" rel="noopener">RTTNews</a></div>
+</article></div></div>
+<div class="kgroup"><h3 class="kgroup-t">건설·무역</h3><div class="kgrid"><article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">월간 건설수주(10월)</h4><span class="badge b-note">보도 기준</span></div>
+  <div class="kpi-value">18.9<span class="unit">조원</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+75.1%(전년 동월 대비)</div>
+  
+  <div class="kpi-meta"><span>2026.10.(12.10. 건산연 발표)</span><a href="https://view.asiae.co.kr/article/2026121015403432782" target="_blank" rel="noopener">아시아경제</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">CBSI 종합실적지수(11월)</h4><span class="badge b-note">보도 기준</span></div>
+  <div class="kpi-value">70.2</div>
+  <div class="kpi-change d-down"><span class="arr" aria-hidden="true">▼</span>-0.4p(두 달 연속 하락)</div>
+  
+  <div class="kpi-meta"><span>2026.11.(12.10. 건산연 발표)</span><a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5093610" target="_blank" rel="noopener">신아일보</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">수출(12.1.～10.)</h4><span class="badge b-note">보도 기준</span></div>
+  <div class="kpi-value">377<span class="unit">억달러</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+83.4%(전년 동기 대비)</div>
+  
+  <div class="kpi-meta"><span>12.10. 관세청 잠정치</span><a href="https://www.fnnews.com/news/202612110951545380" target="_blank" rel="noopener">파이낸셜뉴스</a></div>
+</article>
+<article class="kpi">
+  <div class="kpi-head"><h4 class="kpi-label">은행 가계대출 잔액</h4></div>
+  <div class="kpi-value">1,208.6<span class="unit">조원</span></div>
+  <div class="kpi-change d-up"><span class="arr" aria-hidden="true">▲</span>+4.7조원(11월 증가액)</div>
+  
+  <div class="kpi-meta"><span>2026.11. 말</span><a href="https://www.fnnews.com/news/202612101003495465" target="_blank" rel="noopener">파이낸셜뉴스</a></div>
+</article></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="fields-block">
+    <div class="wrap">
+      <h2 class="rail">분야별 브리핑<span class="rail-sub">분야별 3～4건. 핵심 3과 겹치는 건은 덧붙인 사실만</span></h2>
+      <div class="content fields">
+<section class="field" id="policy" aria-labelledby="h-policy">
+  <header class="field-h">
+    <h3 id="h-policy">정부 정책</h3>
+    <p class="field-count">수집 6건(확인 5 · 단일 출처 1) · 본문 4건</p>
+  </header>
+  <ol class="flist"><li class="fitem">
+  <h4 class="fitem-t">대법원장 탄핵소추 가결, 국민의힘 상임위 보이콧</h4>
+  <p class="fitem-b">10일 본회의에서 조희대 대법원장 탄핵소추안이 국민의힘 불참 속에 투표 180표 중 찬성 169표로 가결됐다. 국민의힘은 11일 인사청문회 외 상임위 일정 보이콧을 선언하고 조정식 국회의장 등 관련자 고발을 검토 중이어서, 국토위에 계류된 건축·도시·부동산 법안 심사 전반이 늦어질 수 있다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://m.inews24.com/v/2036401" target="_blank" rel="noopener">아이뉴스24</a><span class="sep">·</span><a href="https://www.insight.co.kr/news/585699" target="_blank" rel="noopener">인사이트</a><span class="sep">·</span><a href="https://www.news1.kr/politics/assembly/6382796" target="_blank" rel="noopener">뉴스1</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">범정부 주택공급 통합지원센터 11일 가동</h4>
+  <p class="fitem-b">국토부·금융위 지원 기능을 합친 센터(정부서울청사, 1국 2과)가 11일 문을 열었고, 한국부동산원이 정비사업 현장을 밀착 지원하는 체계를 이달 서울 성북구·경기 안양시에서 시범 운영한 뒤 2027년 수도권 8개 권역(서울 5·경기인천 3)으로 넓힌다. LH는 수도권 규제지역 공동주택용지 사업장(2028년까지 착공 가능)의 미분양을 분양가·감정가 중 낮은 금액의 85～89%, 인센티브를 더하면 최대 100%로 매입 확약한다. 2027년 공적주택은 30조5천억원을 들여 21만8천호를 공급한다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.nuriilbo.com/news/article.html?no=959331" target="_blank" rel="noopener">누리일보</a><span class="sep">·</span><a href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612100130" target="_blank" rel="noopener">한국경제TV</a><span class="sep">·</span><a href="https://www.seoul.co.kr/news/economy/2026/12/10/20261210500129" target="_blank" rel="noopener">서울신문</a><span class="sep">·</span><a href="https://view.asiae.co.kr/article/2026121012343569386" target="_blank" rel="noopener">아시아경제</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">대통령, 부동산 급랭 대비 시나리오별 대응 점검 지시</h4>
+  <p class="fitem-b">이재명 대통령은 10일 수석·보좌관회의에서 급격한 부동산 침체가 투자 심리를 위축시키고 경제 전반에 충격을 줄 수 있다며 시나리오별 대응책 점검을 지시했다. 공공택지 개발 기간 단축, 도심 정비사업 절차 개선, 공적 임대주택 입지·면적·품질 개선도 함께 주문했다. 세계일보 등은 정책 초점이 과열 억제에서 급락 방지·연착륙으로 옮겨 가는 것으로 해석했다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.segye.com/newsView/20261210516234" target="_blank" rel="noopener">세계일보</a><span class="sep">·</span><a href="https://www.fnnews.com/news/202612101017029854" target="_blank" rel="noopener">파이낸셜뉴스</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">2027년 도시재생혁신지구·문화선도산단 공모 개시</h4>
+  <p class="fitem-b">국토부는 11일 도시재생혁신지구(국가시범지구 3곳, 곳당 국비 최대 250억원) 공모를 공고한다고 7일 예고했으며, 11일 공고문은 확인하지 못했다<span class="badge b-past">지난 발표</span>. 국토부·산업부·문체부 합동 2027년 문화선도산단 공모는 11일부터 2027년 2월 4일까지 접수해 4곳을 추가 선정한다<span class="badge b-single">단일 출처</span>.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://view.asiae.co.kr/article/2026121018200992884" target="_blank" rel="noopener">아시아경제</a><span class="sep">·</span><a href="https://www.jungannews.com/news/article.html?no=922701" target="_blank" rel="noopener">정안뉴스</a></p>
+</li></ol>
+</section>
+<section class="field" id="architecture" aria-labelledby="h-architecture">
+  <header class="field-h">
+    <h3 id="h-architecture">건축</h3>
+    <p class="field-count">수집 6건(확인 5 · 단일 출처 1) · 본문 4건</p>
+  </header>
+  <ol class="flist"><li class="fitem">
+  <h4 class="fitem-t">소규모 주거용 위반건축물 양성화 17일 시행 <span class="badge b-past">지난 발표</span></h4>
+  <p class="fitem-b">「특정건축물 정리에 관한 특별조치법」 시행령안이 1일 국무회의를 통과해 17일부터 2028년 6월 16일까지 18개월간 신고를 받는다. 2023년 12월 31일 당시 사실상 완공된 주거용 특정건축물이 대상이며, 근생주택·방쪼개기도 주차·피난·방화 기준을 충족하면 포함된다. 건축사가 작성한 설계도서·현장조사서와 대지 권리 증명서류를 내고 과태료를 납부하면 사용승인을 받는다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290512" target="_blank" rel="noopener">KDI 경제정보센터</a><span class="sep">·</span><a href="https://www.ancnews.kr/news/articleView.html?idxno=21520" target="_blank" rel="noopener">건축사신문</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">범죄예방 환경설계(CPTED) 국회 공청회, 건축법 연계 강화 요구 <span class="badge b-past">지난 발표</span></h4>
+  <p class="fitem-b">건축공간연구원·한국셉테드학회 등이 8일 국회의원회관에서 연 공청회(국토위 황희 의원 주최)에서 건축법 제53조의2 범죄예방 설계 의무의 현장 적용이 더디다는 지적과 함께 계획～평가 5단계 순환체계, 기관별 역할의 법률 명시가 제안됐다. 국회에 발의된 범죄예방 관련 법안 3건이 건축법·건축기준 고시와 충돌할 수 있다는 우려도 제기됐다(건축사신문 보도 기준).</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.ancnews.kr/news/articleView.html?idxno=21534" target="_blank" rel="noopener">건축사신문</a><span class="sep">·</span><a href="https://www.specialtimes.co.kr/news/articleView.html?idxno=493159" target="_blank" rel="noopener">스페셜타임스</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">데이터센터 주거지역 건립 금지·건축법상 독립 용도 신설 법안 발의 <span class="badge b-past">지난 발표</span></h4>
+  <p class="fitem-b">안상훈 의원이 4일 대표발의한 개정안은 주거지역 내 데이터센터 건립을 금지하고 주택·학교·어린이집 500m 이내 건립을 원칙적으로 막는다. 데이터센터를 건축법상 독립 용도로 분류해 허가 전 주민설명회를 의무화하고, 2027년 3월 10일 시행 예정인 AI 데이터센터 특별법의 타임아웃 허가 간주도 주민설명회·심의 없이는 인정하지 않는다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.kharn.kr/news/article.html?no=32693" target="_blank" rel="noopener">칸</a><span class="sep">·</span><a href="https://www.creditnews.kr/news/articleView.html?idxno=33470" target="_blank" rel="noopener">한국신용신문</a><span class="sep">·</span><a href="https://bizhankook.com/articles/data-center-regulations-expand.html" target="_blank" rel="noopener">비즈한국</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">프랭크 게리 유작 구겐하임 아부다비 11일 일반 개관</h4>
+  <p class="fitem-b">사디야트섬 문화지구의 구겐하임 아부다비가 8일 공식 개관에 이어 11일 일반 관람을 시작했다. 갤러리 28개, 최대 높이 88m 원뿔 10개로 구성된 구겐하임 분관 가운데 최대 규모이며(Dezeen 기준), 2006년 계획 발표 뒤 20년 만의 완공이다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.dezeen.com/2026/12/10/frank-gehry-guggenheim-abu-dhabi-opens/" target="_blank" rel="noopener">Dezeen</a><span class="sep">·</span><a href="https://www.thenationalnews.com/news/uae/2026/12/08/guggenheim-abu-dhabi-officially-opened-by-sheikh-khaled/" target="_blank" rel="noopener">The National</a></p>
+</li></ol>
+</section>
+<section class="field" id="construction" aria-labelledby="h-construction">
+  <header class="field-h">
+    <h3 id="h-construction">건설</h3>
+    <p class="field-count">수집 6건(확인 5 · 기각 1) · 본문 3건</p>
+  </header>
+  <ol class="flist"><li class="fitem">
+  <h4 class="fitem-t">10월 건설수주 18.9조원, 전년 동월 대비 75.1% 증가</h4>
+  <p class="fitem-b">건산연 「월간 건설시장동향」 기준 민간 수주는 16조1천억원(+117.2%)으로 늘었으나 공공은 2조8천억원(-17.3%)으로 줄었고, 전월 대비로는 27.3% 감소했다. 건설업 취업자는 189만5천명으로 30개월 연속 줄었고 11월 CBSI는 70.2로 두 달 연속 하락했다. 건산연(이지혜 연구위원)은 공공 감소와 전월 대비 감소를 들어 시장 전반의 회복으로 보기 어렵다고 진단했다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://view.asiae.co.kr/article/2026121015403432782" target="_blank" rel="noopener">아시아경제</a><span class="sep">·</span><a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5093610" target="_blank" rel="noopener">신아일보</a><span class="sep">·</span><a href="https://www.news1.kr/realestate/general/6382640" target="_blank" rel="noopener">뉴스1</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">현대건설·태영건설 올해 사망 3명씩, 개정 산안법 과징금 요건 해당 분석</h4>
+  <p class="fitem-b">태영건설은 11월 4일～12월 7일 33일 사이 3명이 숨져 8일 전국 토목현장 33곳 공사를 자체 중단했고, 노동부는 같은 날 새만금 신항 현장에 부분작업중지를 명령했다. 2027년 4월 28일 시행되는 개정 산안법은 안전·보건조치 의무 위반으로 1년간 3명 이상 숨지면 최근 3년 평균 영업이익 5% 범위의 과징금을 부과할 수 있어, 언론은 두 회사가 요건에 해당한다고 분석했다<span class="tag-note">(보도 기준)</span>.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.newsspace.kr/news/article.html?no=17272" target="_blank" rel="noopener">뉴스스페이스</a><span class="sep">·</span><a href="https://www.geconomy.co.kr/news/article.html?no=326731" target="_blank" rel="noopener">지이코노미</a><span class="sep">·</span><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=227295" target="_blank" rel="noopener">법률신문</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">현대건설, 미 터너·독 호흐티프와 원전 협력 MOU</h4>
+  <p class="fitem-b">현대건설은 8일(현지) 뉴욕 터너 본사에서 스페인 ACS그룹 계열 터너·호흐티프와 북미·유럽 원전·인프라 공동 참여 검토, 기술·네트워크 공유를 담은 MOU를 맺었다. 공동 추진 대상 프로젝트는 공개하지 않았고 실제 수주는 미정이다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.hankyung.com/article/2026120987006" target="_blank" rel="noopener">한국경제</a><span class="sep">·</span><a href="https://www.ddaily.co.kr/page/view/2026120910431840381" target="_blank" rel="noopener">디지털데일리</a></p>
+</li></ol>
+</section>
+<section class="field" id="realestate" aria-labelledby="h-realestate">
+  <header class="field-h">
+    <h3 id="h-realestate">부동산</h3>
+    <p class="field-count">수집 7건(확인 6 · 단일 출처 1) · 본문 4건</p>
+  </header>
+  <ol class="flist"><li class="fitem">
+  <h4 class="fitem-t">서울 아파트값 2주 연속 하락(-0.05%), 전세는 0.10% 상승</h4>
+  <p class="fitem-b">한국부동산원 12월 1주(7일 기준) 서울 매매가는 -0.05%로 전주(-0.01%)보다 낙폭이 커졌고 송파 -0.58%, 강남 -0.38%, 서초 -0.23% 등 강남권이 하락을 이끌었다. 경기 분당은 -0.02%로 91주 만에 내렸고, 서울 전세는 0.10%로 오름폭이 커졌다. KB 조사는 서울 매매 +0.04%로 방향이 달라 표본·산정 방식의 차이로 본다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://view.asiae.co.kr/article/2026121011580404023" target="_blank" rel="noopener">아시아경제</a><span class="sep">·</span><a href="https://www.hankyung.com/article/2026121013026" target="_blank" rel="noopener">한국경제</a><span class="sep">·</span><a href="https://www.lawtv.kr/news/articleView.html?idxno=61689" target="_blank" rel="noopener">법률방송뉴스</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">12월 입주전망지수 75.3으로 10.0p 급락, 세종 낙폭 최대</h4>
+  <p class="fitem-b">주택산업연구원 12월 전국 아파트 입주전망지수는 75.3으로 7개월 만에 가장 낮았고, 세종은 115.3에서 76.9로 38.4p 내려 낙폭이 가장 컸다. 주산연은 10월 신규 주담대 금리 연 4.98%(2012년 3월 이후 최고)와 기준금리 연 3.25%에 따른 잔금 마련 부담을 원인으로 들었다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.fnnews.com/news/202612091704258194" target="_blank" rel="noopener">파이낸셜뉴스</a><span class="sep">·</span><a href="https://www.sisajournal.com/news/articleView.html?idxno=397048" target="_blank" rel="noopener">시사저널</a><span class="sep">·</span><a href="https://m.sedaily.com/article/20125050" target="_blank" rel="noopener">서울경제</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">세종 아파트값 0.04% 올라 상승 재개</h4>
+  <p class="fitem-b">부동산원 12월 1주 세종 매매가는 +0.04%(전주 0.00%)로 새롬·종촌동 대단지 중심으로 올랐고, 전세는 0.14% 올랐다. 올해 누적 세종 매매가는 -0.45%, 전세는 +6.33%다<span class="badge b-single">단일 출처</span>.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="http://www.chungnamilbo.co.kr/news/articleView.html?idxno=926161" target="_blank" rel="noopener">충남일보</a><span class="sep">·</span><a href="http://www.areyou.co.kr/news/articleView.html?idxno=100230" target="_blank" rel="noopener">AU경제</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">건산연 "PF 시공사 보증 의존 여전", 시행사 자기자본 3.2%</h4>
+  <p class="fitem-b">건산연은 시행사 평균 자기자본비율이 3.2%(KDI의 약 300개 사업장 분석)에 그쳐 건설금융이 시공사 신용과 단기 분양수익에 기대는 구조가 남았다고 지적했다. 자기자본 20% 단계 확충, 토지 현물출자 과세이연 최소 2032년까지 연장, HUG 법정 자본금 한도 상향을 제안했다<span class="badge b-single">단일 출처</span>.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.newspim.com/news/view/20261210001163" target="_blank" rel="noopener">뉴스핌</a></p>
+</li></ol>
+</section>
+<section class="field" id="ai" aria-labelledby="h-ai">
+  <header class="field-h">
+    <h3 id="h-ai">AI</h3>
+    <p class="field-count">수집 9건(확인 6 · 단일 출처 1 · 기각 2) · 본문 4건</p>
+  </header>
+  <ol class="flist"><li class="fitem">
+  <h4 class="fitem-t">전국민 무료 AI '모두의 AI' 14일 공개·15일 정식 출시</h4>
+  <p class="fitem-b">류제명 과기정통부 제2차관은 10일 국가인공지능전략위원회를 찾은 '국회 AI 미래전환' 소속 의원 15명에게 준비 현황을 보고하고 시연했다. 과기정통부는 14일 서울 광진구에서 출시 행사를 열고 15일 SKT 에이닷올·카카오 톡톡박사·KT 이음큐브로 정식 출시하며, 범용 AI 챗봇은 전 국민이 이용량 제약 없이 무료로 쓴다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.newspim.com/news/view/20261210000831" target="_blank" rel="noopener">뉴스핌</a><span class="sep">·</span><a href="https://biz.newdaily.co.kr/site/data/html/2026/12/10/2026121050231.html" target="_blank" rel="noopener">뉴데일리</a><span class="sep">·</span><a href="https://www.news1.kr/it-science/internet-platform/6371935" target="_blank" rel="noopener">뉴스1</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">행안부 'AI챔피언 고급과정' 43명 인증</h4>
+  <p class="fitem-b">행안부는 10일 48명 모집에 225명이 지원(4.7대 1)한 고급과정의 인증식을 열고 43명을 인증했다. 5～11월 160시간 동안 12개 팀이 주택공급 데이터 통합 분석 플랫폼, 마을별 태양광 발전 수익 계산 서비스 등 소속 기관 현안을 서비스로 직접 구현했다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://zdnet.co.kr/view/?no=20261210162551" target="_blank" rel="noopener">ZDNet Korea</a><span class="sep">·</span><a href="https://www.kbcs.kr/news/article.html?no=512248" target="_blank" rel="noopener">한국소통투데이</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">과기정통부, 공공기관 평가에 클라우드 활용 성과 반영 방침</h4>
+  <p class="fitem-b">권은태 과기정통부 인공지능전환지원과장은 10일 'AI &amp; 클라우드 컨퍼런스 2026'에서 공공 정보시스템의 민간 클라우드 전환, 공공기관 평가에 클라우드 활용 성과 반영, AI 융합 서비스 수의계약 활용과 선정 심사기간 단축 방침을 밝혔다<span class="badge b-single">단일 출처</span>. 과기정통부 2027년 AI 예산은 9조4천억원으로 2일 국회에서 확정됐다<span class="badge b-past">지난 발표</span>.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://zdnet.co.kr/view/?no=20261210170620" target="_blank" rel="noopener">ZDNet Korea</a><span class="sep">·</span><a href="https://www.ddaily.co.kr/page/view/2026120310554272584" target="_blank" rel="noopener">디지털데일리</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">구글 업무용 Gemini 에이전트 출시, Claude·OpenAI 모델도 선택 가능</h4>
+  <p class="fitem-b">구글은 9일 Workspace용 Gemini 에이전트를 전 세계 단계적 출시로 전환하고 개인·팀 단위 보조 에이전트 'minis'를 공개했다. 관리자가 허용하면 Claude Opus 5.5·Sonnet 5.5를 9일부터 쓸 수 있고 OpenAI 모델은 다음 주 프리뷰로 들어온다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees" target="_blank" rel="noopener">VentureBeat</a><span class="sep">·</span><a href="https://meridian.news/p/3762619800342124974/" target="_blank" rel="noopener">Meridian</a></p>
+</li></ol>
+</section>
+<section class="field" id="economy" aria-labelledby="h-economy">
+  <header class="field-h">
+    <h3 id="h-economy">경제</h3>
+    <p class="field-count">수집 6건(확인 6) · 본문 3건</p>
+  </header>
+  <ol class="flist"><li class="fitem">
+  <h4 class="fitem-t">미 연준, 기준금리 0.25%p 인상…한미 금리차 1.00%p</h4>
+  <p class="fitem-b">FOMC는 9일(현지) 만장일치(12-0)로 기준금리를 4.00～4.25%로 올렸고, 점도표상 2027년 말 금리 중간값은 4.6%로 9월(4.1%)보다 높아졌다<span class="tag-note">(보도 기준)</span>. 한국 기준금리 3.25%와의 차이는 상단 기준 0.75%p에서 1.00%p로 벌어졌다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">Federal Reserve</a><span class="sep">·</span><a href="https://m.news.nate.com/view/20261210n00896" target="_blank" rel="noopener">EBN</a><span class="sep">·</span><a href="https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points" target="_blank" rel="noopener">Chase</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">12월 1～10일 수출 377억달러, 같은 기간 역대 최대</h4>
+  <p class="fitem-b">관세청 잠정치 기준 수출은 전년 동기 대비 83.4% 늘었고 반도체가 181억달러(+243.8%)로 전체의 48.1%를 차지했다<span class="tag-note">(보도 기준)</span>. 수입은 265억달러(+28.7%)로 무역수지는 111억달러 흑자이며, 반도체 비중이 커진 만큼 AI 경기 변동의 영향도 커졌다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.fnnews.com/news/202612110951545380" target="_blank" rel="noopener">파이낸셜뉴스</a><span class="sep">·</span><a href="https://www.taxtimes.co.kr/news/article.html?no=278206" target="_blank" rel="noopener">한국세정신문</a><span class="sep">·</span><a href="https://www.newsworks.co.kr/news/articleView.html?idxno=906357" target="_blank" rel="noopener">뉴스웍스</a></p>
+</li><li class="fitem">
+  <h4 class="fitem-t">11월 은행 가계대출 4.7조원 증가, 잔액 1,208.6조원 사상 최대</h4>
+  <p class="fitem-b">한국은행 금융시장동향 기준 주담대는 집단대출 취급이 늘며 3.6조원 증가해 전월(3.3조원)보다 증가폭이 커졌고, 전세자금대출은 0.6조원 줄었다. 기업대출은 11.2조원 늘어 전월(10.2조원)보다 증가폭이 확대됐다.</p>
+  <p class="srcline"><span class="src-label">출처</span> <a href="https://www.fnnews.com/news/202612101003495465" target="_blank" rel="noopener">파이낸셜뉴스</a><span class="sep">·</span><a href="https://biz.heraldcorp.com/article/10965143" target="_blank" rel="noopener">헤럴드경제</a><span class="sep">·</span><a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=721930" target="_blank" rel="noopener">디지털투데이</a></p>
+</li></ol>
+</section>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="implications">
+    <div class="wrap">
+      <h2 class="rail">시사점<span class="rail-sub">박사님 업무와 이어지는 것</span></h2>
+      <div class="content impl-grid">
+<article class="impl">
+  <p class="impl-k">행복청 평가</p>
+  <h3 class="impl-t">행정수도특별법 지연에 대비한 평가 일정 점검</h3>
+  <p>국민의힘 보이콧으로 15일·22일 소위 개최가 불투명해 특별법 연내 처리가 어려워질 수 있다. 같은 날 세종 입주전망지수는 76.9로 38.4p 떨어졌고 주간 매매가는 0.04% 올라 세종 시장 신호도 엇갈린다.</p>
+  <p class="todo"><span class="todo-k">할 일</span>22일 소위 결과를 확인한 뒤 행복청 자체평가 지표 가운데 특별법 제정을 전제로 한 과제와 목표 시점을 따로 정리해 둔다.</p>
+</article>
+<article class="impl">
+  <p class="impl-k">건축정책 연구</p>
+  <h3 class="impl-t">기계가독 건설기준을 건축기준 자동 검토 연구의 데이터로</h3>
+  <p>건축 분야를 포함한 7개 분야 건설기준이 2027년 상반기 API로 공개되면 설계 적정성 자동 검토와 인허가 디지털화 연구에 공공 데이터를 바로 쓸 수 있다. 데이터센터 독립 용도 신설 법안과 연구원이 주관한 CPTED 공청회도 건축물 용도체계·건축법 개정 연구와 연결된다.</p>
+  <p class="todo"><span class="todo-k">할 일</span>국토부·건설연에 시범운영 참여 방법과 API 공개 범위(건축 분야 KDS·KCS 포함 여부)를 문의한다.</p>
+</article>
+<article class="impl">
+  <p class="impl-k">AI 활용 연구</p>
+  <h3 class="impl-t">공공 AI 보급과 기관 평가 기준 변화</h3>
+  <p>15일 '모두의 AI'가 전 국민 무료로 출시되고, 행안부는 공공기관 내부 AI 인력 43명을 인증했으며, 과기정통부는 공공기관 평가에 클라우드 활용 성과를 반영하겠다고 밝혔다<span class="badge b-single">단일 출처</span>.</p>
+  <p class="todo"><span class="todo-k">할 일</span>15일 출시 뒤 '모두의 AI'에 건축법령 질의를 시험해 응답 수준을 기록하고, 연구원 정보화·AI 도입 계획에 평가 반영 방침이 들어갈지 확인한다.</p>
+</article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="schedule">
+    <div class="wrap">
+      <h2 class="rail">다가오는 일정<span class="rail-sub">확인된 날짜만. D-day는 12.11. 기준</span></h2>
+      <div class="content">
+        <ol class="evlist">
+<li class="ev soon">
+  <span class="ev-d">12.14.(월)</span>
+  <span class="ev-dd">D-3</span>
+  <span class="ev-e">'모두의 AI' 출시 행사(서울 광진구)</span>
+  <span class="ev-s"><span class="ev-sec">AI</span><a href="https://biz.newdaily.co.kr/site/data/html/2026/12/10/2026121050231.html" target="_blank" rel="noopener">뉴데일리</a></span>
+</li>
+<li class="ev soon">
+  <span class="ev-d">12.15.(화)</span>
+  <span class="ev-dd">D-4</span>
+  <span class="ev-e">국토위 법안심사소위(행정수도특별법, 국민의힘 보이콧으로 개최 불투명)</span>
+  <span class="ev-s"><span class="ev-sec">정부 정책</span><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293008" target="_blank" rel="noopener">오마이뉴스</a></span>
+</li>
+<li class="ev soon">
+  <span class="ev-d">12.15.(화)</span>
+  <span class="ev-dd">D-4</span>
+  <span class="ev-e">전국민 무료 AI '모두의 AI' 정식 출시</span>
+  <span class="ev-s"><span class="ev-sec">AI</span><a href="https://www.news1.kr/it-science/internet-platform/6371935" target="_blank" rel="noopener">뉴스1</a></span>
+</li>
+<li class="ev soon">
+  <span class="ev-d">12.17.(목)</span>
+  <span class="ev-dd">D-6</span>
+  <span class="ev-e">소규모 주거용 위반건축물 양성화 시행·신고 접수 시작(～2028.06.16.)</span>
+  <span class="ev-s"><span class="ev-sec">건축</span><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290512" target="_blank" rel="noopener">KDI 경제정보센터</a></span>
+</li>
+<li class="ev soon">
+  <span class="ev-d">12.17.(목)</span>
+  <span class="ev-dd">D-6</span>
+  <span class="ev-e">한국부동산원·KB 12월 2주 주간 아파트값 발표</span>
+  <span class="ev-s"><span class="ev-sec">부동산</span><a href="https://www.lawtv.kr/news/articleView.html?idxno=61689" target="_blank" rel="noopener">법률방송뉴스</a></span>
+</li>
+<li class="ev soon">
+  <span class="ev-d">12.18.(금)</span>
+  <span class="ev-dd">D-7</span>
+  <span class="ev-e">행정수도 범국민대책위 제2차 국회 결의대회(15일 소위 미통과 시)</span>
+  <span class="ev-s"><span class="ev-sec">정부 정책</span><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293008" target="_blank" rel="noopener">오마이뉴스</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">12.22.(화)</span>
+  <span class="ev-dd">D-11</span>
+  <span class="ev-e">국토위 법안심사소위(세종시가 보는 연내 처리 마지막 시한, 개최 불투명)</span>
+  <span class="ev-s"><span class="ev-sec">정부 정책</span><a href="https://nocutnews.co.kr/news/6620002" target="_blank" rel="noopener">노컷뉴스</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">12.22.(화)</span>
+  <span class="ev-dd">D-11</span>
+  <span class="ev-e">원도심 RE:CORE 시범사업 가이드라인 배포·공모 시작(7곳)</span>
+  <span class="ev-s"><span class="ev-sec">정부 정책</span><a href="https://www.jungannews.com/news/article.html?no=922701" target="_blank" rel="noopener">정안뉴스</a></span>
+</li>
+<li class="ev far">
+  <span class="ev-d">12월 말</span>
+  <span class="ev-dd">12월</span>
+  <span class="ev-e">주택공급 디지털 상황판 국토부 누리집 공개(날짜 미정)</span>
+  <span class="ev-s"><span class="ev-sec">정부 정책</span><a href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612100130" target="_blank" rel="noopener">한국경제TV</a></span>
+</li>
+<li class="ev far">
+  <span class="ev-d">12월 중</span>
+  <span class="ev-dd">12월</span>
+  <span class="ev-e">LH 수도권 규제지역 공동주택용지 미분양 매입확약 공고(매입은 2027년부터)</span>
+  <span class="ev-s"><span class="ev-sec">부동산</span><a href="https://view.asiae.co.kr/article/2026121012343569386" target="_blank" rel="noopener">아시아경제</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">2027.01.01.(금)</span>
+  <span class="ev-dd">D-21</span>
+  <span class="ev-e">개정 종합부동산세법 시행(실거주 1주택 기본공제 14억원)</span>
+  <span class="ev-s"><span class="ev-sec">부동산</span><a href="https://inews24.com/view/2033213" target="_blank" rel="noopener">아이뉴스24</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">2027.01.13.(수)</span>
+  <span class="ev-dd">D-33</span>
+  <span class="ev-e">미국 12월 소비자물가 발표</span>
+  <span class="ev-s"><span class="ev-sec">경제</span><a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener">미 노동통계국</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">2027.01.27.(수)</span>
+  <span class="ev-dd">D-47</span>
+  <span class="ev-e">미 FOMC(1월 26～27일, 잠정 일정) 결과 발표</span>
+  <span class="ev-s"><span class="ev-sec">경제</span><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">2027.02.04.(목)</span>
+  <span class="ev-dd">D-55</span>
+  <span class="ev-e">2027년 문화선도산단 공모 접수 마감<span class="tag-note">(보도 기준)</span></span>
+  <span class="ev-s"><span class="ev-sec">정부 정책</span><a href="https://view.asiae.co.kr/article/2026121018200992884" target="_blank" rel="noopener">아시아경제</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">2027.03.10.(수)</span>
+  <span class="ev-dd">D-89</span>
+  <span class="ev-e">AI 데이터센터 특별법 시행 예정</span>
+  <span class="ev-s"><span class="ev-sec">건축</span><a href="https://www.creditnews.kr/news/articleView.html?idxno=33470" target="_blank" rel="noopener">한국신용신문</a></span>
+</li>
+<li class="ev ">
+  <span class="ev-d">2027.04.28.(수)</span>
+  <span class="ev-dd">D-138</span>
+  <span class="ev-e">개정 산업안전보건법 시행(1년간 3명 이상 사망 시 영업이익 5% 범위 과징금)</span>
+  <span class="ev-s"><span class="ev-sec">건설</span><a href="https://www.newsspace.kr/news/article.html?no=17272" target="_blank" rel="noopener">뉴스스페이스</a></span>
+</li>
+<li class="ev far">
+  <span class="ev-d">2027 상반기</span>
+  <span class="ev-dd">2027</span>
+  <span class="ev-e">디지털 건설기준 시범운영 뒤 무료 공개</span>
+  <span class="ev-s"><span class="ev-sec">건축</span><a href="https://www.fnnews.com/news/202612081632253118" target="_blank" rel="noopener">파이낸셜뉴스</a></span>
+</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="notes">
+    <div class="wrap">
+      <h2 class="rail">사실 확인 노트<span class="rail-sub">본문에서 뺀 항목과 엇갈린 숫자</span></h2>
+      <div class="content">
+        <div class="gchart">
+          <div class="gchart-h">
+            <h3>분야별 수집 항목과 확인 등급</h3>
+            <div class="glegend" aria-label="범례">
+              <span><i class="g1"></i>확인 33</span>
+              <span><i class="g2"></i>단일 출처 4</span>
+              <span><i class="g3"></i>기각 3</span>
+            </div>
+          </div>
+          <div class="gc-rows" role="img" aria-label="분야별 수집 항목 수와 확인 등급 분포">
+<div class="gc-row">
+  <span class="gc-l">정부 정책</span>
+  <span class="gc-track"><span class="gc-bar" style="width:66.67%"><span class="seg g1" style="flex-grow:5" title="정부 정책 확인 5건"></span><span class="seg g2" style="flex-grow:1" title="정부 정책 단일 출처 1건"></span></span></span>
+  <span class="gc-v">6<span class="muted">/본문 4</span></span>
+</div>
+<div class="gc-row">
+  <span class="gc-l">건축</span>
+  <span class="gc-track"><span class="gc-bar" style="width:66.67%"><span class="seg g1" style="flex-grow:5" title="건축 확인 5건"></span><span class="seg g2" style="flex-grow:1" title="건축 단일 출처 1건"></span></span></span>
+  <span class="gc-v">6<span class="muted">/본문 4</span></span>
+</div>
+<div class="gc-row">
+  <span class="gc-l">건설</span>
+  <span class="gc-track"><span class="gc-bar" style="width:66.67%"><span class="seg g1" style="flex-grow:5" title="건설 확인 5건"></span><span class="seg g3" style="flex-grow:1" title="건설 기각 1건"></span></span></span>
+  <span class="gc-v">6<span class="muted">/본문 3</span></span>
+</div>
+<div class="gc-row">
+  <span class="gc-l">부동산</span>
+  <span class="gc-track"><span class="gc-bar" style="width:77.78%"><span class="seg g1" style="flex-grow:6" title="부동산 확인 6건"></span><span class="seg g2" style="flex-grow:1" title="부동산 단일 출처 1건"></span></span></span>
+  <span class="gc-v">7<span class="muted">/본문 4</span></span>
+</div>
+<div class="gc-row">
+  <span class="gc-l">AI</span>
+  <span class="gc-track"><span class="gc-bar" style="width:100.00%"><span class="seg g1" style="flex-grow:6" title="AI 확인 6건"></span><span class="seg g2" style="flex-grow:1" title="AI 단일 출처 1건"></span><span class="seg g3" style="flex-grow:2" title="AI 기각 2건"></span></span></span>
+  <span class="gc-v">9<span class="muted">/본문 4</span></span>
+</div>
+<div class="gc-row">
+  <span class="gc-l">경제</span>
+  <span class="gc-track"><span class="gc-bar" style="width:66.67%"><span class="seg g1" style="flex-grow:6" title="경제 확인 6건"></span></span></span>
+  <span class="gc-v">6<span class="muted">/본문 3</span></span>
+</div>
+          </div>
+          <p class="gnote">막대 길이는 수집 항목 수(분야 간 중복 포함), 오른쪽 숫자는 수집/본문 채택 수. 상충 판정은 0건이며 엇갈린 숫자는 아래에 따로 적었다.</p>
+        </div>
+        <div class="ngroups">
+<div class="ngroup"><h3>확인하지 못해 뺀 항목</h3><ul><li><p>Anthropic 'Claude Duet' 연구 프리뷰 해제 소식은 집계 사이트 한 곳에만 있고 1차 출처를 찾지 못해 뺐다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://www.ventureatlas.org/news/2026-12-10-claude-duet-available" target="_blank" rel="noopener">Venture Atlas</a></p></li><li><p>Anthropic SEC 공시·차기 모델 6주 연기, OpenAI 자기개선 'High' 기준 도달 소식은 1차 출처를 확인하지 못해 뺐다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://aiweekly.co/" target="_blank" rel="noopener">AI Weekly</a></p></li><li><p>현대건설 용산 한강로구역(5,990억원) 수주는 매일건설신문 헤드라인에만 있고 원문을 확인하지 못해 뺐다.</p></li><li><p>가계대출 항목의 '기업대출 1～11월 누적 99.1조원(전년비 +42조원)'은 어느 출처에서도 찾지 못해 삭제하고 전월 비교로 바꿨다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://biz.heraldcorp.com/article/10965143" target="_blank" rel="noopener">헤럴드경제</a></p></li><li><p>행정수도특별법 축조심사 완료일(11월 11일)은 어느 출처에서도 확인되지 않아 삭제했다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003292517" target="_blank" rel="noopener">오마이뉴스</a></p></li></ul></div>
+<div class="ngroup"><h3>출처끼리 엇갈린 숫자·표현</h3><ul><li><p>원·달러 12월 11일 오전 9시 전후 값은 직썰 1,330.7원(+9.5), 뉴스1 1,331.5원(+10.3), 아주경제(9시 3분) 1,331.0원(+9.8), 토큰포스트 개장가 1,334.0원(+12.8)으로 엇갈려 지표판에는 범위로 적었다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://www.ziksir.com/news/articleView.html?idxno=156630" target="_blank" rel="noopener">직썰</a><span class="sep">·</span><a href="https://www.news1.kr/finance/market-exr/6383522" target="_blank" rel="noopener">뉴스1</a></p></li><li><p>서울 아파트 매매가는 한국부동산원 -0.05%, KB +0.04%로 방향이 다르다. 표본(부동산원 3만3,500가구, KB 약 6만5,000가구)과 산정 방식이 달라 지수 간 차이로 적고 상충으로 판정하지 않았다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://www.lawtv.kr/news/articleView.html?idxno=61689" target="_blank" rel="noopener">법률방송뉴스</a></p></li><li><p>건설기준 1,214개 코드를 7개 분야 완료분으로 쓴 보도와 건설기준 전체 코드 수로 쓴 보도(파이낸셜뉴스·뉴스서울)가 있어, 본문에는 건설기준 전체 구성으로 적었다. 완료분 코드 수는 공개되지 않았다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://www.fnnews.com/news/202612081632253118" target="_blank" rel="noopener">파이낸셜뉴스</a><span class="sep">·</span><a href="https://newsseoul.co.kr/news/view/1065568219385219" target="_blank" rel="noopener">뉴스서울</a></p></li><li><p>미분양 매입확약 대상을 '민간택지'로 쓴 보도와 '수도권 규제지역 공동주택용지'(민간택지 여부 미명시)로 쓴 보도가 있어 후자로 적었다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://view.asiae.co.kr/article/2026121012343569386" target="_blank" rel="noopener">아시아경제</a></p></li><li><p>10월 건설수주 증가율(+75.1%)로 역산한 전년 10월 기저는 약 10.8조원(수정치)으로, 2025년 12월 첫 발표치 9.8조원과 다르다. 지표판 수주 추이는 첫 발표치와 수정치가 섞여 그리지 않았다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://view.asiae.co.kr/article/2026121015403432782" target="_blank" rel="noopener">아시아경제</a></p></li><li><p>구겐하임 아부다비 연면적은 Dezeen 84,000㎡, 아부다비 문화관광부 80,000㎡(7월 발표)로 달라 숫자를 뺐다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://www.dezeen.com/2026/12/10/frank-gehry-guggenheim-abu-dhabi-opens/" target="_blank" rel="noopener">Dezeen</a></p></li><li><p>데이터센터 입지 규제 법안 수가 칸 3건, 한국신용신문 '국토계획법 등 4개'로 달라 건수를 뺐다.</p><p class="srcline"><span class="src-label">출처</span> <a href="https://www.kharn.kr/news/article.html?no=32693" target="_blank" rel="noopener">칸</a><span class="sep">·</span><a href="https://www.creditnews.kr/news/articleView.html?idxno=33470" target="_blank" rel="noopener">한국신용신문</a></p></li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <div class="wrap">
+      <h2 class="rail">출처 목록<span class="rail-sub">항목 32개 · 링크 96개</span></h2>
+      <div class="content">
+        <div class="sgrid">
+<div class="sgroup"><h3>정부 정책</h3><ul><li class="sitem"><p class="sitem-h"><span class="place">핵심 1</span>행정수도특별법, 국회 대치로 연내 처리 불투명</p><ul class="slinks"><li><a href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293008" target="_blank" rel="noopener">오마이뉴스</a> <span class="muted">정쟁으로 행정수도특별법 빨간불, 표류 않도록 조직 결집(12-10)</span></li><li><a href="https://nocutnews.co.kr/news/6620002" target="_blank" rel="noopener">노컷뉴스</a> <span class="muted">행정수도특별법 연내 처리 빨간불…세종 정치권 패스트트랙 거론(12-10)</span></li><li><a href="https://m.inews24.com/v/2036401" target="_blank" rel="noopener">아이뉴스24</a> <span class="muted">국힘, 청문회 외 상임위 전면 보이콧⋯&#x27;조정식 고발&#x27;도 검토(12-11)</span></li><li><a href="https://ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003292517" target="_blank" rel="noopener">오마이뉴스</a> <span class="muted">또 멈춘 행정수도특별법, 충청·세종 정치권 한목소리(12-08)</span></li><li><a href="https://news1.kr/local/sejong-chungbuk/6379768" target="_blank" rel="noopener">뉴스1</a> <span class="muted">지방분권세종회의 &quot;통과 공언하더니 행정수도특별법 또 보류…직무유기&quot;(12-08)</span></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>대법원장 탄핵소추 가결, 국민의힘 상임위 보이콧</p><ul class="slinks"><li><a href="https://m.inews24.com/v/2036401" target="_blank" rel="noopener">아이뉴스24</a></li><li><a href="https://www.insight.co.kr/news/585699" target="_blank" rel="noopener">인사이트</a> <span class="muted">[속보] 조희대 대법원장 탄핵소추안 가결</span></li><li><a href="https://m.news.nate.com/view/20261210n37527" target="_blank" rel="noopener">뉴시스·네이트</a> <span class="muted">조희대 탄핵안 본회의 가결…사상 초유 대법원장 탄핵심판 현실화(종합)</span></li><li><a href="https://www.news1.kr/politics/assembly/6382796" target="_blank" rel="noopener">뉴스1</a> <span class="muted">[대법원장 탄핵] 與 초유의 탄핵 강행에 野 보이콧 맞불…정국 &#x27;시계제로&#x27;</span></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>범정부 주택공급 통합지원센터 11일 가동</p><ul class="slinks"><li><a href="https://www.nuriilbo.com/news/article.html?no=959331" target="_blank" rel="noopener">누리일보</a> <span class="muted">국토교통부, 주택공급 통합지원센터 개소(국토부 보도자료 전재)</span></li><li><a href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612100130" target="_blank" rel="noopener">한국경제TV</a></li><li><a href="https://news.jkn.co.kr/post/1156229" target="_blank" rel="noopener">전국매일</a></li><li><a href="https://www.seoul.co.kr/news/economy/2026/12/10/20261210500129" target="_blank" rel="noopener">서울신문</a></li><li><a href="https://view.asiae.co.kr/article/2026121012343569386" target="_blank" rel="noopener">아시아경제</a> <span class="muted">내년 공적주택 공급에 30조5000억원 투입…통합지원센터 출범</span></li><li><a href="https://news.mtn.co.kr/article/2026121016052458521" target="_blank" rel="noopener">MTN</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>대통령, 부동산 급랭 대비 시나리오별 대응 점검 지시</p><ul class="slinks"><li><a href="https://www.segye.com/newsView/20261210516234" target="_blank" rel="noopener">세계일보</a></li><li><a href="https://www.fnnews.com/news/202612101017029854" target="_blank" rel="noopener">파이낸셜뉴스</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>2027년 도시재생혁신지구·문화선도산단 공모 개시 <span class="badge b-single">단일 출처</span></p><ul class="slinks"><li><a href="https://view.asiae.co.kr/article/2026121018200992884" target="_blank" rel="noopener">아시아경제</a> <span class="muted">내년 문화선도산단 4곳 선정…내년 2월까지 접수</span></li><li><a href="https://www.jungannews.com/news/article.html?no=922701" target="_blank" rel="noopener">정안뉴스</a> <span class="muted">국토교통부, 도시재생 신규사업 선정부터 내년도 공모까지(12-07, 지난 발표)</span></li><li><a href="https://www.etoday.co.kr/news/view/2623864" target="_blank" rel="noopener">이투데이</a></li></ul></li></ul></div>
+<div class="sgroup"><h3>건축</h3><ul><li class="sitem"><p class="sitem-h"><span class="place">핵심 2</span>국토부, AI가 쓰는 건설기준 2027년 상반기 무료 공개</p><ul class="slinks"><li><a href="https://www.fnnews.com/news/202612081632253118" target="_blank" rel="noopener">파이낸셜뉴스</a> <span class="muted">국토부, AI가 읽는 건설기준 마련…내년 상반기 무료 공개</span></li><li><a href="https://www.asiatoday.co.kr/kn/view.php?key=20261208010003134" target="_blank" rel="noopener">아시아투데이</a> <span class="muted">국토부, 건설기준 1214개 디지털화…AI로 설계 적정성 자동 검토</span></li><li><a href="https://biz.heraldcorp.com/article/10962742" target="_blank" rel="noopener">헤럴드경제 영문판</a> <span class="muted">1,214 construction code sets digitized; public release set for first half of next year</span></li><li><a href="https://www.etoday.co.kr/news/view/2658415" target="_blank" rel="noopener">이투데이</a> <span class="muted">국토부, 건설기준 7개 분야 디지털화 완료…내년 상반기 무료 공개</span></li><li><a href="http://www.areyou.co.kr/news/articleView.html?idxno=100209" target="_blank" rel="noopener">AU경제</a> <span class="muted">국토부, 교량ㆍ도로 등 7개 분야 건설기준 디지털화 완료… 이달 10일 성과 발표</span></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span><span class="badge b-past">지난 발표</span> 소규모 주거용 위반건축물 양성화 17일 시행</p><ul class="slinks"><li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290512" target="_blank" rel="noopener">KDI 경제정보센터</a> <span class="muted">국토교통부 보도자료 전재</span></li><li><a href="https://www.ancnews.kr/news/articleView.html?idxno=21520" target="_blank" rel="noopener">건축사신문</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span><span class="badge b-past">지난 발표</span> 범죄예방 환경설계(CPTED) 국회 공청회, 건축법 연계 강화 요구</p><ul class="slinks"><li><a href="https://www.ancnews.kr/news/articleView.html?idxno=21534" target="_blank" rel="noopener">건축사신문</a></li><li><a href="https://www.specialtimes.co.kr/news/articleView.html?idxno=493159" target="_blank" rel="noopener">스페셜타임스</a> <span class="muted">건축공간연구원 보도자료</span></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span><span class="badge b-past">지난 발표</span> 데이터센터 주거지역 건립 금지·건축법상 독립 용도 신설 법안 발의</p><ul class="slinks"><li><a href="https://www.kharn.kr/news/article.html?no=32693" target="_blank" rel="noopener">칸</a></li><li><a href="https://www.creditnews.kr/news/articleView.html?idxno=33470" target="_blank" rel="noopener">한국신용신문</a></li><li><a href="https://bizhankook.com/articles/data-center-regulations-expand.html" target="_blank" rel="noopener">비즈한국</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>프랭크 게리 유작 구겐하임 아부다비 11일 일반 개관</p><ul class="slinks"><li><a href="https://www.dezeen.com/2026/12/10/frank-gehry-guggenheim-abu-dhabi-opens/" target="_blank" rel="noopener">Dezeen</a></li><li><a href="https://www.thenationalnews.com/news/uae/2026/12/08/guggenheim-abu-dhabi-officially-opened-by-sheikh-khaled/" target="_blank" rel="noopener">The National</a></li><li><a href="https://www.mediaoffice.abudhabi/en/arts-culture/department-of-culture-and-tourism-abu-dhabi-announces-opening-of-guggenheim-abu-dhabi-on-11-december-2026/" target="_blank" rel="noopener">Abu Dhabi Media Office</a></li></ul></li></ul></div>
+<div class="sgroup"><h3>건설</h3><ul><li class="sitem"><p class="sitem-h"><span class="place">본문</span>10월 건설수주 18.9조원, 전년 동월 대비 75.1% 증가</p><ul class="slinks"><li><a href="https://view.asiae.co.kr/article/2026121015403432782" target="_blank" rel="noopener">아시아경제</a></li><li><a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5093610" target="_blank" rel="noopener">신아일보</a></li><li><a href="https://www.m-economynews.com/news/article.html?no=74249" target="_blank" rel="noopener">M이코노미뉴스</a></li><li><a href="https://www.news1.kr/realestate/general/6382640" target="_blank" rel="noopener">뉴스1</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>현대건설·태영건설 올해 사망 3명씩, 개정 산안법 과징금 요건 해당 분석</p><ul class="slinks"><li><a href="https://www.newsspace.kr/news/article.html?no=17272" target="_blank" rel="noopener">뉴스스페이스</a></li><li><a href="https://www.straightnews.co.kr/news/articleView.html?idxno=317444" target="_blank" rel="noopener">스트레이트뉴스</a></li><li><a href="https://www.geconomy.co.kr/news/article.html?no=326731" target="_blank" rel="noopener">지이코노미</a></li><li><a href="https://kmjournal.net/news/articleView.html?idxno=14530" target="_blank" rel="noopener">KMJ</a></li><li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=227295" target="_blank" rel="noopener">법률신문</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>현대건설, 미 터너·독 호흐티프와 원전 협력 MOU</p><ul class="slinks"><li><a href="https://www.hankyung.com/article/2026120987006" target="_blank" rel="noopener">한국경제</a></li><li><a href="https://www.ddaily.co.kr/page/view/2026120910431840381" target="_blank" rel="noopener">디지털데일리</a></li><li><a href="https://www.sedaily.com/article/20124608" target="_blank" rel="noopener">서울경제</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">확인 노트</span>현대건설 용산 한강로구역(5,990억원) 수주(원문 미확인)<span class="badge b-rej">기각</span></p><ul class="slinks"></ul></li></ul></div>
+<div class="sgroup"><h3>부동산</h3><ul><li class="sitem"><p class="sitem-h"><span class="place">본문</span>서울 아파트값 2주 연속 하락(-0.05%), 전세는 0.10% 상승</p><ul class="slinks"><li><a href="https://view.asiae.co.kr/article/2026121011580404023" target="_blank" rel="noopener">아시아경제</a></li><li><a href="http://www.areyou.co.kr/news/articleView.html?idxno=100230" target="_blank" rel="noopener">AU경제</a></li><li><a href="https://www.hankyung.com/article/2026121013026" target="_blank" rel="noopener">한국경제</a></li><li><a href="https://seoul.co.kr/news/economy/estate/2026/12/10/20261210500233" target="_blank" rel="noopener">서울신문</a></li><li><a href="https://www.lawtv.kr/news/articleView.html?idxno=61689" target="_blank" rel="noopener">법률방송뉴스</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>12월 입주전망지수 75.3으로 10.0p 급락, 세종 낙폭 최대</p><ul class="slinks"><li><a href="https://www.fnnews.com/news/202612091704258194" target="_blank" rel="noopener">파이낸셜뉴스</a></li><li><a href="https://www.sisajournal.com/news/articleView.html?idxno=397048" target="_blank" rel="noopener">시사저널</a></li><li><a href="https://m.sedaily.com/article/20125050" target="_blank" rel="noopener">서울경제</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>세종 아파트값 0.04% 올라 상승 재개</p><ul class="slinks"><li><a href="http://www.chungnamilbo.co.kr/news/articleView.html?idxno=926161" target="_blank" rel="noopener">충남일보</a></li><li><a href="http://www.areyou.co.kr/news/articleView.html?idxno=100230" target="_blank" rel="noopener">AU경제</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>건산연 "PF 시공사 보증 의존 여전", 시행사 자기자본 3.2% <span class="badge b-single">단일 출처</span></p><ul class="slinks"><li><a href="https://www.newspim.com/news/view/20261210001163" target="_blank" rel="noopener">뉴스핌</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">지표판</span>미 30년 고정 모기지 금리 7.23%</p><ul class="slinks"><li><a href="https://www.rttnews.com/3722321/u-s-30-year-mortgage-rate-edges-up-to-7-23.aspx" target="_blank" rel="noopener">RTTNews</a></li><li><a href="https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-rates-remain-stuck-above-72-mortgage-and-refinance-interest-rates-today-thursday-december-10-2026-170030429.html" target="_blank" rel="noopener">Yahoo Finance</a></li></ul></li></ul></div>
+<div class="sgroup"><h3>AI</h3><ul><li class="sitem"><p class="sitem-h"><span class="place">본문</span>전국민 무료 AI '모두의 AI' 14일 공개·15일 정식 출시</p><ul class="slinks"><li><a href="https://www.newspim.com/news/view/20261210000831" target="_blank" rel="noopener">뉴스핌</a></li><li><a href="https://www.newspim.com/news/view/20261210000501" target="_blank" rel="noopener">뉴스핌</a></li><li><a href="https://www.dt.co.kr/article/12099987" target="_blank" rel="noopener">디지털타임스</a></li><li><a href="https://biz.newdaily.co.kr/site/data/html/2026/12/10/2026121050231.html" target="_blank" rel="noopener">뉴데일리</a></li><li><a href="https://www.news1.kr/it-science/internet-platform/6371935" target="_blank" rel="noopener">뉴스1</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>행안부 'AI챔피언 고급과정' 43명 인증</p><ul class="slinks"><li><a href="https://zdnet.co.kr/view/?no=20261210162551" target="_blank" rel="noopener">ZDNet Korea</a></li><li><a href="https://www.kbcs.kr/news/article.html?no=512248" target="_blank" rel="noopener">한국소통투데이</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>과기정통부, 공공기관 평가에 클라우드 활용 성과 반영 방침 <span class="badge b-single">단일 출처</span></p><ul class="slinks"><li><a href="https://zdnet.co.kr/view/?no=20261210170620" target="_blank" rel="noopener">ZDNet Korea</a></li><li><a href="https://www.ddaily.co.kr/page/view/2026120310554272584" target="_blank" rel="noopener">디지털데일리</a> <span class="muted">AI 예산 9.4조원 확정(12-03, 지난 발표)</span></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>구글 업무용 Gemini 에이전트 출시, Claude·OpenAI 모델도 선택 가능</p><ul class="slinks"><li><a href="https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees" target="_blank" rel="noopener">VentureBeat</a></li><li><a href="https://meridian.news/p/3762619800342124974/" target="_blank" rel="noopener">Meridian</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">확인 노트</span>Anthropic 'Claude Duet' 연구 프리뷰 해제<span class="badge b-rej">기각</span></p><ul class="slinks"><li><a href="https://www.ventureatlas.org/news/2026-12-10-claude-duet-available" target="_blank" rel="noopener">Venture Atlas</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">확인 노트</span>Anthropic SEC 공시·차기 모델 연기, OpenAI 'High' 기준 도달<span class="badge b-rej">기각</span></p><ul class="slinks"><li><a href="https://aiweekly.co/" target="_blank" rel="noopener">AI Weekly</a></li></ul></li></ul></div>
+<div class="sgroup"><h3>경제</h3><ul><li class="sitem"><p class="sitem-h"><span class="place">핵심 3</span>미 물가 3.7%·AI 자금난 우려에 코스피 4% 급락, 매도 사이드카</p><ul class="slinks"><li><a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener">미 노동통계국</a> <span class="muted">Consumer Price Index – November 2026</span></li><li><a href="https://view.asiae.co.kr/article/2026121109012820191" target="_blank" rel="noopener">아시아경제</a> <span class="muted">코스피, 211.33P 내린 5139.76 출발(3.95%↓)</span></li><li><a href="https://seoul.co.kr/news/economy/2026/12/11/20261211500053" target="_blank" rel="noopener">서울신문</a> <span class="muted">코스피, 미국발 AI 충격에 장 초반 4% 급락…매도 사이드카</span></li><li><a href="https://newspim.com/news/view/20261211000161" target="_blank" rel="noopener">뉴스핌</a> <span class="muted">AI 공포 재점화…코스피 개장 7분만에 &#x27;매도 사이드카&#x27;</span></li><li><a href="https://finance.yahoo.com/technology/ai/articles/nscale-pauses-anthropic-data-center-160000050.html" target="_blank" rel="noopener">Yahoo Finance</a> <span class="muted">Nscale pauses Anthropic data center build, hitting neocloud stocks</span></li><li><a href="https://www.news1.kr/finance/market-exr/6383522" target="_blank" rel="noopener">뉴스1</a> <span class="muted">달러·원 환율 1330원대 진입…美 증시 급락에 10.3원 상승 출발</span></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>미 연준, 기준금리 0.25%p 인상…한미 금리차 1.00%p</p><ul class="slinks"><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">Federal Reserve</a></li><li><a href="https://m.news.nate.com/view/20261210n00896" target="_blank" rel="noopener">EBN</a></li><li><a href="https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points" target="_blank" rel="noopener">Chase</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>12월 1～10일 수출 377억달러, 같은 기간 역대 최대</p><ul class="slinks"><li><a href="https://www.fnnews.com/news/202612110951545380" target="_blank" rel="noopener">파이낸셜뉴스</a></li><li><a href="https://www.taxtimes.co.kr/news/article.html?no=278206" target="_blank" rel="noopener">한국세정신문</a></li><li><a href="https://www.newsworks.co.kr/news/articleView.html?idxno=906357" target="_blank" rel="noopener">뉴스웍스</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">본문</span>11월 은행 가계대출 4.7조원 증가, 잔액 1,208.6조원 사상 최대</p><ul class="slinks"><li><a href="https://www.fnnews.com/news/202612101003495465" target="_blank" rel="noopener">파이낸셜뉴스</a></li><li><a href="https://biz.heraldcorp.com/article/10965143" target="_blank" rel="noopener">헤럴드경제</a></li><li><a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=721930" target="_blank" rel="noopener">디지털투데이</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">지표판</span>코스피 종가 추이(12.03.～12.10.)·12.11. 장중</p><ul class="slinks"><li><a href="https://www.polinews.co.kr/news/articleView.html?idxno=750460" target="_blank" rel="noopener">폴리뉴스</a></li><li><a href="https://news.mtn.co.kr/article/2026121016282394691" target="_blank" rel="noopener">MTN</a></li><li><a href="https://seoul.co.kr/news/economy/2026/12/11/20261211500053" target="_blank" rel="noopener">서울신문</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">지표판</span>원·달러 환율 종가·12.11. 오전 값(매체별 차이로 범위 표기)</p><ul class="slinks"><li><a href="https://news.nate.com/view/20261210n26740" target="_blank" rel="noopener">뉴시스</a></li><li><a href="https://www.ziksir.com/news/articleView.html?idxno=156630" target="_blank" rel="noopener">직썰</a></li><li><a href="https://www.news1.kr/finance/market-exr/6383522" target="_blank" rel="noopener">뉴스1</a></li></ul></li><li class="sitem"><p class="sitem-h"><span class="place">지표판</span><span class="badge b-past">지난 발표</span> 한국 기준금리 3.25%·11월 소비자물가 2.7%</p><ul class="slinks"><li><a href="https://www.hankyung.com/article/2026112616136" target="_blank" rel="noopener">한국경제</a></li><li><a href="https://view.asiae.co.kr/article/2026120208084934627" target="_blank" rel="noopener">아시아경제</a></li></ul></li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>작성 기준 2026-12-11(금) 오전. 숫자는 1차 출처를 우선했고, 언론 보도만 있는 값은 「보도 기준」으로 적었다.</p>
+    <p>12월 11일 코스피·원·달러 종가는 작성 시점에 나오지 않아 장중 값만 담았다.</p>
+    <p>국토부 누리집 보도자료 목록이 열리지 않아 12월 10～11일 국토부 발표는 보도자료 전재 기사와 언론 보도로 확인했다<span class="tag-note">(보도 기준)</span>.</p>
+    <p>건설기준 디지털화 성과발표회(12월 10일)는 행사 전 보도 기준이며, 행사 뒤 보도는 찾지 못했다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // K: 생성기가 viz-data.json의 대표 지표(feature)로 채움. 없으면 null
+  var K = {"kind": "종가", "dec": 2, "lo": 5080.0, "hi": 5560.0, "ticks": [5200, 5400], "closes": [{"d": "12.03.", "v": 5518.27}, {"d": "12.04.", "v": 5241.55}, {"d": "12.07.", "v": 5223.94}, {"d": "12.08.", "v": 5328.41}, {"d": "12.09.", "v": 5260.88}, {"d": "12.10.", "v": 5351.09}], "intra": {"d": "12.11. 09:15", "v": 5134.54, "xd": "12.11.", "lab": "09:15 장중"}};
+  if (!K) return;
+  var el = document.getElementById('feat-chart');
+  var tip = document.getElementById('feat-tip');
+  if (!el) return;
+  var pts = K.closes.map(function (p) { return { d: p.d, v: p.v, kind: K.kind }; });
+  if (K.intra) pts.push({ d: K.intra.d, v: K.intra.v, kind: '장중' });
+  var ni = K.intra ? 1 : 0;
+  function fmt(v) { return v.toLocaleString('ko-KR', { minimumFractionDigits: K.dec, maximumFractionDigits: K.dec }); }
+
+  function draw() {
+    var W = Math.max(260, el.clientWidth);
+    var narrow = W < 460;
+    var H = narrow ? 210 : 236;
+    var m = { l: 44, r: ni ? (narrow ? 70 : 96) : (narrow ? 28 : 40), t: 22, b: 26 };
+    var lo = K.lo, hi = K.hi, ticks = K.ticks;
+    var n = pts.length;
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    function x(i) { return m.l + i * iw / Math.max(1, n - 1); }
+    function y(v) { return m.t + (hi - v) / (hi - lo) * ih; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true">';
+    ticks.forEach(function (t) {
+      s += '<line class="c-grid" x1="' + m.l + '" x2="' + (W - m.r + 8) + '" y1="' + y(t) + '" y2="' + y(t) + '"/>';
+      s += '<text class="c-tick" x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + t.toLocaleString('ko-KR') + '</text>';
+    });
+    s += '<line class="c-axis" x1="' + m.l + '" x2="' + (W - m.r + 8) + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih) + '"/>';
+    var nc = n - ni;
+    var line = '', area = 'M' + x(0) + ',' + (m.t + ih);
+    for (var i = 0; i < nc; i++) {
+      line += (i ? ' ' : '') + x(i).toFixed(1) + ',' + y(pts[i].v).toFixed(1);
+      area += ' L' + x(i).toFixed(1) + ',' + y(pts[i].v).toFixed(1);
+    }
+    area += ' L' + x(nc - 1).toFixed(1) + ',' + (m.t + ih) + ' Z';
+    s += '<path class="c-area" d="' + area + '"/>';
+    s += '<polyline class="c-line" points="' + line + '"/>';
+    if (ni) s += '<line class="c-intra-line" x1="' + x(nc - 1) + '" y1="' + y(pts[nc - 1].v) + '" x2="' + x(nc) + '" y2="' + y(pts[nc].v) + '"/>';
+    // x labels
+    for (var j = 0; j < n; j++) {
+      var show = narrow ? (j % 3 === 0) : true;
+      if (j === n - 1) show = true;
+      if (!show) continue;
+      var lab = (ni && j === nc) ? K.intra.xd : pts[j].d.replace(/\.$/, '');
+      s += '<text class="c-tick" x="' + x(j) + '" y="' + (H - 6) + '" text-anchor="middle">' + lab + '</text>';
+    }
+    // peak label
+    var pk = 0; for (var k = 1; k < nc; k++) if (pts[k].v > pts[pk].v) pk = k;
+    if (pk !== nc - 1) {
+      s += '<circle class="c-dot" cx="' + x(pk) + '" cy="' + y(pts[pk].v) + '" r="3.5"/>';
+      s += '<text class="c-lab-v" x="' + x(pk) + '" y="' + (y(pts[pk].v) - 9) + '" text-anchor="middle">' + fmt(pts[pk].v) + '</text>';
+    }
+    // last close
+    s += '<circle class="c-dot" cx="' + x(nc - 1) + '" cy="' + y(pts[nc - 1].v) + '" r="4"/>';
+    s += '<text class="c-lab-v" x="' + (x(nc - 1) - 8) + '" y="' + (y(pts[nc - 1].v) + 18) + '" text-anchor="end">' + fmt(pts[nc - 1].v) + '</text>';
+    // intraday
+    if (ni) {
+      s += '<circle class="c-intra-dot" cx="' + x(nc) + '" cy="' + y(pts[nc].v) + '" r="4.5"/>';
+      s += '<text class="c-lab-d" x="' + (x(nc) + 9) + '" y="' + (y(pts[nc].v) - 2) + '">' + fmt(pts[nc].v) + '</text>';
+      s += '<text class="c-lab" x="' + (x(nc) + 9) + '" y="' + (y(pts[nc].v) + 13) + '">' + K.intra.lab + '</text>';
+    }
+    s += '<line class="c-cross" id="kx" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + ih) + '" visibility="hidden"/>';
+    s += '<rect class="c-hit" id="khit" x="' + (m.l - 10) + '" y="0" width="' + (iw + 20) + '" height="' + H + '"/>';
+    s += '</svg>';
+    el.innerHTML = s;
+    var hit = document.getElementById('khit'), cx = document.getElementById('kx');
+    function move(ev) {
+      var r = el.getBoundingClientRect();
+      var px = ev.clientX - r.left;
+      var i = Math.round((px - m.l) / (iw / Math.max(1, n - 1)));
+      i = Math.max(0, Math.min(n - 1, i));
+      cx.setAttribute('x1', x(i)); cx.setAttribute('x2', x(i)); cx.setAttribute('visibility', 'visible');
+      tip.textContent = pts[i].d + ' ' + pts[i].kind + ' ' + fmt(pts[i].v);
+      tip.style.left = Math.min(Math.max(x(i), 70), W - 70) + 'px';
+      tip.style.top = y(pts[i].v) + 'px';
+      tip.hidden = false;
+    }
+    function leave() { tip.hidden = true; cx.setAttribute('visibility', 'hidden'); }
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerdown', move);
+    hit.addEventListener('pointerleave', leave);
+  }
+  draw();
+  var lastW = el.clientWidth;
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { if (el.clientWidth !== lastW) { lastW = el.clientWidth; draw(); } }).observe(el);
+  } else {
+    window.addEventListener('resize', draw);
+  }
+})();
+</script>

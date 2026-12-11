@@ -1,0 +1,77 @@
+/* 먹선(Meokseon) — 흑백 농담만 쓰는 도식 스타일 v1 (2026-11-24)
+   원칙: 색 대신 채움·테두리·실선/점선·굵기로 종류와 관계를 나눈다. 흰 바탕. 흑백 인쇄에서도 구분된다.
+   쓰는 법: <link rel="stylesheet" href="meokseon.css"> (그림 HTML 옆에 복사해 둔다). 캔버스 크기는 그림마다 html, body에 적는다. */
+
+:root {
+  --ms-ink: #1a1a1a;      /* 제목·본문 */
+  --ms-ink-2: #333;       /* 보조 본문 */
+  --ms-line: #444;        /* 상자 테두리·실선 화살표 */
+  --ms-mute: #555;        /* 설명 줄 */
+  --ms-sub: #666;         /* 부제 */
+  --ms-soft: #888;        /* 읽기 선·점선 테두리 */
+  --ms-faint: #bbb;       /* 축 보조선 */
+  --ms-grid: #ececec;     /* 격자 */
+  --ms-lane: #f6f6f6;     /* 열 묶음 바탕 */
+  --ms-fill: #ececec;     /* 저장소 채움 */
+  --ms-head: #e9e9e9;     /* 레코드 머리 */
+  --ms-paper: #fff;
+  --ms-dark: #2b2b2b;     /* 최종 출력 상자 */
+  --ms-font: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--ms-paper); }
+body { position: relative; font-family: var(--ms-font); color: var(--ms-ink); }
+svg { position: absolute; left: 0; top: 0; }
+svg text { font-family: var(--ms-font); }
+
+/* 열 묶음 */
+.col-title { position: absolute; top: 34px; font-size: 17px; font-weight: 700; color: var(--ms-ink); }
+.col-sub { display: block; font-size: 12.5px; font-weight: 400; color: var(--ms-sub); margin-top: 3px; }
+.lane { position: absolute; border-radius: 10px; background: var(--ms-lane); }
+
+/* 처리 상자 */
+.box { position: absolute; background: var(--ms-paper); border: 1.5px solid var(--ms-mute); border-radius: 6px; padding: 9px 12px; font-size: 14px; line-height: 1.38; }
+.box b { font-weight: 700; }
+.box .in { display: block; margin-top: 4px; font-size: 12px; color: var(--ms-mute); }
+.box .note { display: block; font-size: 12px; color: var(--ms-mute); }
+.box.src { border-color: #999; }
+.box.src .no { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--ms-line); color: #fff; font-size: 12px; text-align: center; line-height: 20px; margin-right: 6px; font-weight: 700; }
+.box.ans { border-color: var(--ms-ink-2); }
+.box.out { background: var(--ms-dark); color: #fff; border-color: var(--ms-dark); }
+.box.out .note { color: #ddd; }
+
+/* 저장소(원통): 위·아래 모서리를 같은 타원으로 깎고, 윗면 타원(뚜껑)을 얹는다 */
+.box.store { --ms-cap: 11px; background: var(--ms-fill); border: 1.5px solid var(--ms-line); border-radius: 50% / var(--ms-cap); text-align: center; padding-top: calc(var(--ms-cap) * 2 - 4px); padding-bottom: 4px; display: flex; flex-direction: column; justify-content: center; }
+.box.store::before { content: ''; position: absolute; left: -1.5px; right: -1.5px; top: -1.5px; height: calc(var(--ms-cap) * 2); box-sizing: border-box; border: 1.5px solid var(--ms-line); border-radius: 50%; background: #f7f7f7; }
+.box.store .t { position: relative; }
+
+/* 묶음 점선 테두리 */
+.grp { position: absolute; border: 1.5px dashed var(--ms-soft); border-radius: 8px; }
+.grp .gl { position: absolute; top: -10px; left: 12px; background: var(--ms-lane); padding: 0 6px; font-size: 12.5px; color: var(--ms-line); font-weight: 700; }
+
+/* 레코드(엔터티) 상자 */
+.e { position: absolute; background: var(--ms-paper); border: 1.5px solid var(--ms-line); border-radius: 6px; overflow: hidden; font-size: 13px; }
+.e .h { background: var(--ms-head); border-bottom: 1.2px solid var(--ms-line); padding: 6px 10px; font-weight: 700; font-size: 14px; }
+.e .h .tag { float: right; margin: 1px 0 0; }
+.e .k { padding: 5px 10px 0; font-size: 12px; color: var(--ms-ink-2); }
+.e .k b { font-weight: 700; color: var(--ms-ink); }
+.e .d { padding: 3px 10px 7px; font-size: 12px; color: var(--ms-mute); line-height: 1.4; }
+.e.src { border-style: dashed; }
+.e.src .h { background: var(--ms-paper); border-bottom-style: dashed; }
+
+/* 꼬리표: 검은 바탕 = 주 대상(예: 출원 후보), 테두리 = 관련 대상 */
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: #222; border-radius: 3px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+.tag.rel { background: var(--ms-paper); color: #222; border: 1.2px solid #222; padding: 0 5px; }
+
+/* 선 라벨(meokseon.js가 만든다) */
+.c { position: absolute; font-size: 12px; color: var(--ms-ink-2); background: var(--ms-lane); padding: 0 3px; font-weight: 700; white-space: nowrap; }
+
+/* 범례 */
+.legend { position: absolute; left: 40px; bottom: 24px; font-size: 13px; color: var(--ms-ink-2); display: flex; gap: 26px; align-items: center; }
+.legend .k { display: inline-flex; align-items: center; gap: 7px; }
+.sw { display: inline-block; width: 26px; height: 16px; border: 1.5px solid var(--ms-line); border-radius: 3px; background: var(--ms-paper); vertical-align: -3px; }
+.sw.st { background: var(--ms-fill); border-radius: 50% / 5px; position: relative; }
+.sw.st::before { content: ''; position: absolute; left: -1.5px; right: -1.5px; top: -1.5px; height: 10px; box-sizing: border-box; border: 1.5px solid var(--ms-line); border-radius: 50%; background: #f7f7f7; }
+.sw.rec { background: var(--ms-head); }
+.sw.src { border-style: dashed; }

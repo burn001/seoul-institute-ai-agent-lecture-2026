@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code(로컬) vs 웹 채팅 AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="project/deck.css">
+<style>html,body{margin:0;background:#2a2d31}h1.vt{font:700 20px 'Noto Sans KR',sans-serif;color:#fff;margin:16px auto;max-width:1200px;padding:0 12px}
+.frame{max-width:1200px;margin:0 auto 18px;aspect-ratio:16/9;overflow:hidden;position:relative;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.frame>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;transform-origin:0 0}
+.frame aside{display:none} *{animation:none!important}</style></head><body>
+<h1 class="vt">Claude Code(로컬) vs 웹 채팅 AI · 6장 (오프라인 열람용)</h1>
+<div class="frame"><section id="cover" class="dark" data-transition="fade">
+<div class="row2">
+<div style="width:960px;">
+<p class="eyebrow rise">서울연구원 AI 에이전트 특강 · 작업 환경</p>
+<h1 class="rise d1">웹 채팅 AI와<br>Claude Code(로컬)는<br>무엇이 다른가</h1>
+<p class="cover-sub rise d3">묻고 답하는 AI에서, 내 컴퓨터 폴더에서 일하는 AI로</p>
+</div>
+<svg class="pop d4" width="640" height="600" viewBox="0 0 640 600" aria-label="위: 연구자와 대화창 사이를 글이 오가는 웹 채팅. 아래: 폴더의 파일이 AI를 거쳐 결과 파일로 흘러가는 Claude Code.">
+<text x="0" y="40" font-family="Noto Sans KR" font-size="26" font-weight="700" fill="#9CC0DC">웹 채팅</text>
+<circle cx="70" cy="140" r="38" fill="#3F6C8F"/>
+<text x="70" y="149" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="#F7F6F2">사람</text>
+<rect x="420" y="90" width="200" height="100" rx="22" fill="#26303E" stroke="#3F6C8F" stroke-width="3"/>
+<rect x="444" y="114" width="120" height="12" rx="6" fill="#6F8FAA"/><rect x="444" y="138" width="150" height="12" rx="6" fill="#6F8FAA"/><rect x="444" y="162" width="90" height="12" rx="6" fill="#6F8FAA"/>
+<path d="M116 124 L410 124" stroke="#3F6C8F" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+<path d="M410 158 L116 158" stroke="#3F6C8F" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+<circle r="8" fill="#9CC0DC"><animateMotion dur="2.6s" repeatCount="indefinite" path="M116 124 L410 124"/></circle>
+<circle r="8" fill="#9CC0DC"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M410 158 L116 158"/></circle>
+<line x1="0" y1="270" x2="640" y2="270" stroke="#3A4556" stroke-width="2"/>
+<text x="0" y="330" font-family="Noto Sans KR" font-size="26" font-weight="700" fill="#E79A84">Claude Code(로컬)</text>
+<path d="M20 400 h44 l14 16 h82 v110 h-140 z" fill="#4A2A22" stroke="#E79A84" stroke-width="3"/>
+<text x="90" y="480" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#F7F6F2">폴더</text>
+<circle cx="330" cy="460" r="52" fill="#B5482F"/>
+<text x="330" y="470" text-anchor="middle" font-family="Noto Sans KR" font-size="30" font-weight="900" fill="#F7F6F2">AI</text>
+<rect x="500" y="404" width="110" height="130" rx="10" fill="#F7F6F2"/><rect x="516" y="388" width="110" height="130" rx="10" fill="#E9E6DE" stroke="#B5482F" stroke-width="3"/>
+<rect x="532" y="416" width="74" height="10" rx="5" fill="#B5482F"/><rect x="532" y="438" width="60" height="10" rx="5" fill="#CFCBC0"/><rect x="532" y="460" width="70" height="10" rx="5" fill="#CFCBC0"/>
+<text x="570" y="580" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#F7F6F2">결과 파일</text>
+<path d="M164 460 L274 460" stroke="#E79A84" stroke-width="3" fill="none"/>
+<path d="M386 460 L500 460" stroke="#E79A84" stroke-width="3" fill="none"/>
+<circle r="8" fill="#F0A58D"><animateMotion dur="1.8s" repeatCount="indefinite" path="M164 460 L274 460"/></circle>
+<circle r="8" fill="#F0A58D"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M164 460 L274 460"/></circle>
+<circle r="8" fill="#F0A58D"><animateMotion dur="1.8s" begin="-0.45s" repeatCount="indefinite" path="M386 460 L500 460"/></circle>
+<circle r="8" fill="#F0A58D"><animateMotion dur="1.8s" begin="-1.35s" repeatCount="indefinite" path="M386 460 L500 460"/></circle>
+</svg>
+</div>
+<aside>방금 Claude Code 작업 환경을 세팅했습니다. 시연에 들어가기 전에, 평소 쓰시는 웹 채팅 AI와 무엇이 다른지 먼저 짚고 가겠습니다. 위는 글이 오가는 방식, 아래는 파일이 흘러가는 방식입니다.</aside>
+</section>
+</div><div class="frame"><section id="glance" data-transition="fade">
+<p class="eyebrow rise">한눈에 비교</p>
+<h2 class="rise d1">같은 AI, 일하는 자리가 다르다</h2>
+<div class="grid">
+<div class="gr head rise d2"><div class="k"></div><div class="a">웹 채팅 AI</div><div class="b">Claude Code(로컬)</div></div>
+<div class="gr rise d3"><div class="k">일하는 곳</div><div class="a">브라우저 대화창</div><div class="b">내 PC의 작업 폴더</div></div>
+<div class="gr rise d4"><div class="k">자료를 주는 법</div><div class="a">사람이 붙여넣거나 올림</div><div class="b">AI가 폴더의 파일을 직접 엶</div></div>
+<div class="gr rise d5"><div class="k">할 수 있는 일</div><div class="a">읽고, 답하고, 글을 씀</div><div class="b">프로그램을 짜서 돌리고, 파일을 만듦</div></div>
+<div class="gr rise d6"><div class="k">결과물</div><div class="a">대화창의 답변 글</div><div class="b">파일(표·보고서·그림·코드)</div></div>
+<div class="gr rise d7"><div class="k">검증</div><div class="a">사람이 답을 다시 읽음</div><div class="b">대조 프로그램·다른 AI가 검수</div></div>
+<div class="gr rise d8"><div class="k">일의 크기</div><div class="a">한 번에 한 질문</div><div class="b">여러 단계, AI 팀원 여럿이 동시에</div></div>
+<div class="gr rise d9"><div class="k">기록</div><div class="a">대화 내역</div><div class="b">지시·실행 기록·결과 파일이 폴더에 남음</div></div>
+</div>
+<aside>줄이 차례로 나타난 뒤 오른쪽 칸이 물듭니다. 오른쪽이 오늘 시연에서 쓰는 방식입니다. 가장 큰 차이는 AI가 내 폴더의 파일을 직접 열고, 프로그램을 돌려 결과를 파일로 남긴다는 점입니다.</aside>
+</section>
+</div><div class="frame"><section id="chat" class="alt" data-transition="fade">
+<p class="eyebrow chat rise">웹 채팅 AI</p>
+<h2 class="rise d1">묻고 답하는 데 강하다</h2>
+<div class="row2" style="align-items:flex-start;">
+<svg class="pop d2" width="1000" height="600" viewBox="0 0 1000 600" aria-label="연구자가 자료를 대화창에 붙여넣고, 대화창이 답변 글을 돌려주며, 연구자가 원문을 펴고 다시 대조하는 순환">
+<circle cx="150" cy="190" r="70" fill="#3F6C8F"/>
+<text x="150" y="202" text-anchor="middle" font-family="Noto Sans KR" font-size="34" font-weight="700" fill="#F7F6F2">연구자</text>
+<rect x="640" y="70" width="320" height="300" rx="26" fill="#FFFFFF" stroke="#CFCBC0" stroke-width="3"/>
+<rect x="640" y="70" width="320" height="56" rx="26" fill="#3F6C8F"/><rect x="640" y="100" width="320" height="26" fill="#3F6C8F"/>
+<text x="800" y="108" text-anchor="middle" font-family="Noto Sans KR" font-size="26" font-weight="700" fill="#F7F6F2">대화창</text>
+<rect x="760" y="150" width="176" height="44" rx="14" fill="#DCE7F0"/><rect x="664" y="212" width="210" height="44" rx="14" fill="#ECEAE3"/><rect x="760" y="274" width="176" height="44" rx="14" fill="#DCE7F0"/>
+<path d="M226 160 C 380 80, 500 80, 630 140" stroke="#3F6C8F" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+<text x="430" y="70" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">① 자료를 붙여넣기</text>
+<path d="M630 300 C 500 380, 380 380, 226 230" stroke="#B5482F" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+<text x="430" y="400" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">② 답변 글</text>
+<circle r="11" fill="#3F6C8F"><animateMotion dur="2.8s" repeatCount="indefinite" path="M226 160 C 380 80, 500 80, 630 140"/></circle>
+<circle r="11" fill="#B5482F"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="M630 300 C 500 380, 380 380, 226 230"/></circle>
+<rect x="110" y="370" width="80" height="104" rx="8" fill="#FFFFFF" stroke="#1B2430" stroke-width="3"/>
+<rect x="124" y="392" width="52" height="8" rx="4" fill="#4A5361"/><rect x="124" y="412" width="40" height="8" rx="4" fill="#CFCBC0"/><rect x="124" y="432" width="48" height="8" rx="4" fill="#CFCBC0"/>
+<ellipse cx="150" cy="422" rx="110" ry="80" stroke="#4A5361" stroke-width="3" stroke-dasharray="6 10" fill="none"/>
+<circle r="9" fill="#4A5361"><animateMotion dur="3.2s" repeatCount="indefinite" path="M260 422 A110 80 0 1 1 40 422 A110 80 0 1 1 260 422"/></circle>
+<text x="150" y="560" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">③ 원문을 펴고 다시 대조</text>
+</svg>
+<div class="side">
+<p class="colhead good rise d4">잘하는 일</p>
+<div class="card rise d5"><h3>설치 없이 바로</h3><p>개념 설명, 글 다듬기, 아이디어 정리</p></div>
+<div class="card rise d6"><h3>짧은 문서 하나</h3><p>붙여넣은 글의 요약·초안·표 정리</p></div>
+<p class="colhead limit rise d7">한계</p>
+<div class="card rise d8"><h3>자료는 사람이 옮긴다</h3><p>파일이 많으면 나눠 올리고, 판이 흐려짐</p></div>
+<div class="card rise d9"><h3>확인도 사람이 한다</h3><p>숫자 대조는 대화창 밖에서 따로</p></div>
+</div>
+</div>
+<aside>왼쪽 고리를 보시면, 자료를 옮기는 일(①)과 다시 대조하는 일(③)이 모두 사람 몫입니다. 짧은 질문과 글쓰기에는 가장 빠른 도구입니다.</aside>
+</section>
+</div><div class="frame"><section id="code" data-transition="fade">
+<p class="eyebrow rise">Claude Code(로컬)</p>
+<h2 class="rise d1">내 폴더에서 일을 끝까지 한다</h2>
+<svg class="pop d2" width="1664" height="520" viewBox="0 0 1664 520" aria-label="작업 폴더의 PDF·엑셀·CSV·한글 파일을 AI 팀장이 직접 열어, 조사·계산·검수 담당에게 나눠 맡기고, 결과가 검수표·보고서·그림과 코드 파일로 남는 흐름. 사람이 권한을 승인한다.">
+<path d="M10 150 h84 l22 26 h164 v240 h-270 z" fill="#F6E4DC" stroke="#B5482F" stroke-width="4"/>
+<rect x="40" y="200" width="96" height="44" rx="8" fill="#FFFFFF" stroke="#B5482F" stroke-width="2"/><text x="88" y="230" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#B5482F">PDF</text>
+<rect x="154" y="200" width="96" height="44" rx="8" fill="#FFFFFF" stroke="#B5482F" stroke-width="2"/><text x="202" y="230" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#B5482F">XLSX</text>
+<rect x="40" y="262" width="96" height="44" rx="8" fill="#FFFFFF" stroke="#B5482F" stroke-width="2"/><text x="88" y="292" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#B5482F">CSV</text>
+<rect x="154" y="262" width="96" height="44" rx="8" fill="#FFFFFF" stroke="#B5482F" stroke-width="2"/><text x="202" y="292" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#B5482F">HWPX</text>
+<text x="145" y="470" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">내 작업 폴더</text>
+<path d="M280 280 L486 280" stroke="#B5482F" stroke-width="4" fill="none"/>
+<text x="383" y="262" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="#4A5361">직접 엶</text>
+<circle cx="580" cy="280" r="92" fill="#1B2430"/>
+<text x="580" y="274" text-anchor="middle" font-family="Noto Sans KR" font-size="32" font-weight="900" fill="#F7F6F2">AI 팀장</text>
+<text x="580" y="310" text-anchor="middle" font-family="Noto Sans KR" font-size="22" fill="#C9CED6">일을 나눔</text>
+<rect x="460" y="20" width="240" height="56" rx="28" fill="#2F6B4A"/>
+<text x="580" y="57" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="#F7F6F2">사람이 권한 승인</text>
+<path d="M580 76 L580 188" stroke="#2F6B4A" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
+<path d="M672 280 C 780 280, 800 110, 930 110" stroke="#1B2430" stroke-width="3" fill="none"/>
+<path d="M672 280 L930 280" stroke="#1B2430" stroke-width="3" fill="none"/>
+<path d="M672 280 C 780 280, 800 450, 930 450" stroke="#1B2430" stroke-width="3" fill="none"/>
+<rect x="930" y="66" width="230" height="88" rx="16" fill="#FFFFFF" stroke="#1B2430" stroke-width="3"/><text x="1045" y="120" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">조사 담당</text>
+<rect x="930" y="236" width="230" height="88" rx="16" fill="#FFFFFF" stroke="#1B2430" stroke-width="3"/><text x="1045" y="290" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">계산 담당</text>
+<rect x="930" y="406" width="230" height="88" rx="16" fill="#FFFFFF" stroke="#1B2430" stroke-width="3"/><text x="1045" y="460" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#1B2430">검수 담당</text>
+<path d="M1160 110 L1360 110" stroke="#B5482F" stroke-width="3" fill="none"/>
+<path d="M1160 280 L1360 280" stroke="#B5482F" stroke-width="3" fill="none"/>
+<path d="M1160 450 L1360 450" stroke="#B5482F" stroke-width="3" fill="none"/>
+<rect x="1360" y="66" width="290" height="88" rx="10" fill="#F6E4DC" stroke="#B5482F" stroke-width="3"/><text x="1505" y="120" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#B5482F">검수표 파일</text>
+<rect x="1360" y="236" width="290" height="88" rx="10" fill="#F6E4DC" stroke="#B5482F" stroke-width="3"/><text x="1505" y="290" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#B5482F">보고서 파일</text>
+<rect x="1360" y="406" width="290" height="88" rx="10" fill="#F6E4DC" stroke="#B5482F" stroke-width="3"/><text x="1505" y="460" text-anchor="middle" font-family="Noto Sans KR" font-size="28" font-weight="700" fill="#B5482F">그림·코드 파일</text>
+<circle r="10" fill="#B5482F"><animateMotion dur="1.6s" repeatCount="indefinite" path="M280 280 L486 280"/></circle>
+<circle r="10" fill="#B5482F"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="M280 280 L486 280"/></circle>
+<circle r="9" fill="#1B2430"><animateMotion dur="2s" repeatCount="indefinite" path="M672 280 C 780 280, 800 110, 930 110"/></circle>
+<circle r="9" fill="#1B2430"><animateMotion dur="2s" begin="-0.7s" repeatCount="indefinite" path="M672 280 L930 280"/></circle>
+<circle r="9" fill="#1B2430"><animateMotion dur="2s" begin="-1.4s" repeatCount="indefinite" path="M672 280 C 780 280, 800 450, 930 450"/></circle>
+<circle r="9" fill="#B5482F"><animateMotion dur="1.6s" begin="-0.3s" repeatCount="indefinite" path="M1160 110 L1360 110"/></circle>
+<circle r="9" fill="#B5482F"><animateMotion dur="1.6s" begin="-0.9s" repeatCount="indefinite" path="M1160 280 L1360 280"/></circle>
+<circle r="9" fill="#B5482F"><animateMotion dur="1.6s" begin="-1.3s" repeatCount="indefinite" path="M1160 450 L1360 450"/></circle>
+</svg>
+<div class="chips">
+<p class="chip rise d6">권한은 사람이 정한다</p>
+<p class="chip rise d7">읽은 자료는 외부 서버로 간다</p>
+<p class="chip rise d8">삭제·발송·결재는 사람이</p>
+</div>
+<aside>오늘 시연은 모두 이 흐름입니다. 폴더의 파일을 AI가 직접 열고, 팀원에게 나눠 맡기고, 결과가 파일로 남습니다. 아래 세 가지는 꼭 지킵니다. 개인정보·내부 자료는 넣지 않습니다.</aside>
+</section>
+</div><div class="frame"><section id="same" class="alt" data-transition="fade">
+<p class="eyebrow rise">같은 일, 두 방식</p>
+<h2 class="rise d1">보고서 요약의 숫자를 원문과 맞추기</h2>
+<svg class="pop d2" width="1664" height="620" viewBox="0 0 1664 620" aria-label="두 줄의 흐름. 웹 채팅: 붙여넣기, 질문, 답변 글, 사람이 원문을 펴고 하나씩 대조. Claude Code: 폴더 지정, 대조 프로그램, 검수표 파일, 사람은 불일치 줄만 열어 판단. 2·3단계를 프로그램이 대조하고 기록한다.">
+<text x="0" y="40" font-family="Noto Sans KR" font-size="30" font-weight="900" fill="#3F6C8F">웹 채팅 AI</text>
+<path d="M60 120 L1604 120" stroke="#3F6C8F" stroke-width="4" fill="none"/>
+<circle cx="200" cy="120" r="22" fill="#3F6C8F"/><circle cx="620" cy="120" r="22" fill="#3F6C8F"/><circle cx="1040" cy="120" r="22" fill="#3F6C8F"/><circle cx="1460" cy="120" r="34" fill="#3F6C8F"/>
+<rect x="1340" y="50" width="240" height="34" rx="17" fill="#DCE7F0"/><text x="1460" y="74" text-anchor="middle" font-family="Noto Sans KR" font-size="22" font-weight="700" fill="#3F6C8F">사람이 전부 대조</text>
+<g font-family="Noto Sans KR" text-anchor="middle">
+<text x="200" y="196" font-size="30" font-weight="700" fill="#1B2430">① 붙여넣기</text><text x="200" y="236" font-size="24" fill="#4A5361">원문과 요약을 옮김</text>
+<text x="620" y="196" font-size="30" font-weight="700" fill="#1B2430">② 질문</text><text x="620" y="236" font-size="24" fill="#4A5361">“틀린 곳 찾아줘”</text>
+<text x="1040" y="196" font-size="30" font-weight="700" fill="#1B2430">③ 답변 글</text><text x="1040" y="236" font-size="24" fill="#4A5361">AI가 읽은 대로 적은 목록</text>
+<text x="1460" y="196" font-size="30" font-weight="700" fill="#1B2430">④ 사람이 대조</text><text x="1460" y="236" font-size="24" fill="#4A5361">원문을 펴고 하나씩</text>
+</g>
+<circle r="10" fill="#9CC0DC" stroke="#3F6C8F" stroke-width="3"><animateMotion dur="4s" repeatCount="indefinite" path="M60 120 L1604 120"/></circle>
+<line x1="0" y1="300" x2="1664" y2="300" stroke="#CFCBC0" stroke-width="2"/>
+<text x="0" y="360" font-family="Noto Sans KR" font-size="30" font-weight="900" fill="#B5482F">Claude Code(로컬)</text>
+<rect x="520" y="372" width="620" height="44" rx="22" fill="#F6E4DC"/><text x="830" y="402" text-anchor="middle" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="#B5482F">프로그램이 대조하고 기록</text>
+<path d="M60 460 L1604 460" stroke="#B5482F" stroke-width="4" fill="none"/>
+<circle cx="200" cy="460" r="22" fill="#B5482F"/><circle cx="620" cy="460" r="34" fill="#B5482F"/><circle cx="1040" cy="460" r="34" fill="#B5482F"/><circle cx="1460" cy="460" r="22" fill="#B5482F"/>
+<circle cx="620" cy="460" r="48" fill="none" stroke="#B5482F" stroke-width="3" opacity="0.4"/><circle cx="1040" cy="460" r="48" fill="none" stroke="#B5482F" stroke-width="3" opacity="0.4"/>
+<g font-family="Noto Sans KR" text-anchor="middle">
+<text x="200" y="540" font-size="30" font-weight="700" fill="#1B2430">① 폴더 지정</text><text x="200" y="580" font-size="24" fill="#4A5361">원문 PDF와 요약 파일</text>
+<text x="620" y="540" font-size="30" font-weight="700" fill="#1B2430">② 대조 프로그램</text><text x="620" y="580" font-size="24" fill="#4A5361">숫자를 원문 쪽수와 맞춤</text>
+<text x="1040" y="540" font-size="30" font-weight="700" fill="#1B2430">③ 검수표 파일</text><text x="1040" y="580" font-size="24" fill="#4A5361">일치·불일치와 근거 쪽</text>
+<text x="1460" y="540" font-size="30" font-weight="700" fill="#1B2430">④ 사람이 판단</text><text x="1460" y="580" font-size="24" fill="#4A5361">불일치 줄만 열어 봄</text>
+</g>
+<circle r="10" fill="#F0A58D" stroke="#B5482F" stroke-width="3"><animateMotion dur="4s" repeatCount="indefinite" path="M60 460 L1604 460"/></circle>
+</svg>
+<aside>시연 1이 바로 이 일입니다. 위 줄은 마지막 ④에 사람 일이 몰립니다. 아래 줄은 ②③을 프로그램이 하고 근거가 파일로 남아, 사람은 불일치 줄만 보면 됩니다.</aside>
+</section>
+</div><div class="frame"><section id="when" class="dark" data-transition="fade">
+<p class="eyebrow rise">언제 무엇을</p>
+<h2 class="rise d1" style="color:#F7F6F2;">질문은 채팅으로, 일은 폴더에서</h2>
+<div class="halves">
+<div class="half c fromL d2"><p class="big">웹 채팅</p><p>개념을 묻거나, 글 한 편을 다듬거나, 아이디어를 넓힐 때</p></div>
+<div class="half d fromR d4"><p class="big">Claude Code</p><p>파일이 여럿이고, 숫자를 계산·대조해야 하고, 근거와 기록을 남겨야 할 때</p></div>
+</div>
+<p class="final rise d9">어느 쪽이든 결론과 서명은 연구자의 몫입니다.</p>
+<aside>이제 시연 1로 들어갑니다. 오른쪽 방식으로, AI 초안의 숫자를 원문과 맞춰 보겠습니다.</aside>
+</section>
+</div>
+<script>{const f=()=>document.querySelectorAll('.frame').forEach(e=>{e.firstElementChild&&(e.firstElementChild.style.transform='scale('+e.clientWidth/1920+')')});addEventListener('resize',f);f();}</script></body></html>
