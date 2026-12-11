@@ -4,6 +4,8 @@
 >
 > Claude Code(로컬 AI 에이전트)로 도시재생 점검평가 연구의 실제 일 다섯 가지를 시연했습니다.
 > 이 페이지는 강의 내용과 시연 결과, 그대로 따라 쓸 수 있는 지시문과 점검표를 정리한 것입니다.
+>
+> 강의 당일 결과 화면 바로 보기: https://burn001.github.io/seoul-institute-ai-agent-lecture-2026/results/
 
 에이전트는 일을 빨리 하지만, 연구의 품질은 검증 단계에서 정해집니다.
 
@@ -255,7 +257,7 @@
 
 ## 강의 당일 결과 화면
 
-강의 중 AI 에이전트가 만든 결과 화면은 모두 [`results/`](results/) 폴더에 있습니다. 저장소를 내려받아(Code → Download ZIP) `results/index.html`을 브라우저로 열면 강의 순서대로 볼 수 있습니다.
+강의 중 AI 에이전트가 만든 결과 화면은 모두 [`results/`](results/) 폴더에 있습니다. 웹에서는 [https://burn001.github.io/seoul-institute-ai-agent-lecture-2026/results/](https://burn001.github.io/seoul-institute-ai-agent-lecture-2026/results/)에서 바로 볼 수 있고, 저장소를 내려받은 경우(Code → Download ZIP)에는 `results/index.html`을 브라우저로 열면 강의 순서대로 볼 수 있습니다.
 
 | 순서 | 결과 화면 |
 |---|---|
